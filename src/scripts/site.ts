@@ -5,6 +5,9 @@
  */
 
 import "./glow.ts";
+import { trackOutboundClicks } from "./track";
+
+trackOutboundClicks();
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

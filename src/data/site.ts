@@ -10,6 +10,17 @@ export const site = {
   /** The Neurally company page (footer, Organization schema). */
   linkedinCompany: "https://www.linkedin.com/company/146344022/",
   founder: "Stuart Davis",
+  /** The public Companies House record (Organization schema). */
+  companiesHouse: "https://find-and-update.company-information.service.gov.uk/company/17529243",
+  /**
+   * Ownership codes for Google Search Console and Bing Webmaster Tools.
+   * Paste the code each tool gives you between the quotes. Leave empty until
+   * then. See docs/search-presence-checklist.md.
+   */
+  verification: {
+    google: "",
+    bing: "",
+  } as { google: string; bing: string },
   /** Registered company details (Companies House). */
   company: {
     legalName: "Neurally Ltd",

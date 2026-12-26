@@ -7,7 +7,7 @@ export interface FaqItem {
 export const homeFaq: FaqItem[] = [
   {
     q: "What does Neurally do?",
-    a: 'Neurally is a UK-based advisory that helps leadership teams decide where AI is worth the investment, redesign products, processes and teams around it, and lead the change through to measured results. Every engagement follows four stages: Decide, Design, Deliver and Embed. <a class="link" href="/approach/">Read more about our approach</a>.',
+    a: 'Neurally is a UK AI consultancy and business transformation advisory. It helps leadership teams decide where AI is worth the investment, redesign products, processes and teams around it, and lead the change through to measured results. Every engagement follows four stages: Decide, Design, Deliver and Embed. <a class="link" href="/approach/">Read more about our approach</a>.',
   },
   {
     q: "Who is it for?",
@@ -30,7 +30,7 @@ export const homeFaq: FaqItem[] = [
 export const approachFaq: FaqItem[] = [
   {
     q: "Are you an AI consultancy?",
-    a: "Not quite. AI is usually why people call, but most of the work is on the business itself: its economics, products, customers, organisation and delivery. AI is the catalyst for that work.",
+    a: "Yes, of a particular kind. AI is usually why people call, but most of the work is on the business itself: its economics, products, customers, organisation and delivery. AI is the catalyst for that work. We advise and lead the change. We do not build or sell software.",
   },
   {
     q: "What happens in each stage?",

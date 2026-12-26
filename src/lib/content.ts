@@ -36,6 +36,10 @@ export const getInsights = async () => {
   return posts.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 };
 
+/** Reading time: the front-matter value if given, else worked out at 220 words a minute. */
+export const readingMinutes = (post: CollectionEntry<"insights">) =>
+  post.data.readingMinutes ?? Math.max(1, Math.round((post.body ?? "").split(/\s+/).length / 220));
+
 export const tagSlug = (tag: string) =>
   tag
     .toLowerCase()

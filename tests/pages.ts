@@ -3,10 +3,12 @@ export const corePages = [
   "/",
   "/approach/",
   "/services/",
+  "/services/example-workshop-summary/",
   "/about/",
   "/contact/",
   "/assessment/",
   "/privacy/",
+  "/insights/",
 ];
 
 export const landingPages = [
@@ -26,7 +28,18 @@ export const landingPages = [
   "/use-cases/ai-governance/",
 ];
 
-export const articlePages = [];
+/** Add a line here when an article is published, so the tests cover it. */
+export const articlePages = [
+  "/insights/how-much-does-an-ai-consultant-cost/",
+  "/insights/what-does-an-ai-consultant-do/",
+  "/insights/how-to-choose-an-ai-consultancy/",
+  "/insights/four-stages-of-ai-maturity/",
+  "/insights/how-to-build-an-ai-business-case/",
+  "/insights/shadow-ai/",
+  "/insights/why-ai-pilots-dont-pay-back/",
+  "/insights/what-stays-with-people/",
+  "/insights/ai-governance-under-consumer-duty/",
+];
 
 export const allPages = [...corePages, ...landingPages, ...articlePages];
 

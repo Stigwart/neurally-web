@@ -1,0 +1,141 @@
+# Pages CMS (https://pagescms.org): the editing screen for Insights articles.
+# Sign in at https://app.pagescms.org with GitHub and open this repository.
+# Each save is one commit to the branch chosen at the top of the screen.
+# How to use it, step by step: README.md, "Write and edit articles".
+
+settings:
+  content:
+    # Keep any front-matter keys this form does not list.
+    merge: true
+
+media:
+  input: public/images/insights
+  output: /images/insights
+
+content:
+  - name: insights
+    label: Insights articles
+    type: collection
+    path: src/content/insights
+    filename: "{primary}.md"
+    view:
+      fields: [title, published, draft]
+      primary: title
+      sort: [published, title]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: The headline on the page. Phrase it the way a reader would search for it.
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: While this is on, the article is saved but does not appear anywhere on the site.
+      - name: seoTitle
+        label: Search title
+        type: string
+        description: Optional. A shorter title for Google and browser tabs. 62 characters at most.
+        options:
+          maxlength: 62
+      - name: description
+        label: Search description
+        type: text
+        required: true
+        description: The text under the title in search results. Between 110 and 165 characters.
+        options:
+          minlength: 110
+          maxlength: 165
+      - name: standfirst
+        label: Standfirst
+        type: text
+        required: true
+        description: One or two sentences under the headline that say why the article is worth reading.
+      - name: answer
+        label: The short answer
+        type: text
+        description: >-
+          The direct answer to the question, in two or three sentences that make sense on their own.
+          Shown in a box at the top. Search engines and AI assistants quote this. 80 to 420 characters.
+        options:
+          minlength: 80
+          maxlength: 420
+      - name: published
+        label: Published date
+        type: date
+        required: true
+      - name: updated
+        label: Updated date
+        type: date
+        description: Optional. Set this when you make a real change to a published article.
+      - name: tags
+        label: Topics
+        type: string
+        required: true
+        list:
+          min: 1
+          max: 4
+        description: >-
+          One to four topics. Each topic has its own page, so reuse an existing one where you can and
+          type it exactly: AI maturity, Buying AI advice, Financial services, From pilot to value,
+          Governance, Human judgement, Investment decisions, Operating model.
+      - name: stage
+        label: Stage
+        type: select
+        description: Optional. The stage of the approach this article belongs to. It sets the accent colour.
+        options:
+          values:
+            - { value: decide, label: Decide }
+            - { value: design, label: Design }
+            - { value: deliver, label: Deliver }
+            - { value: embed, label: Embed }
+      - name: related
+        label: Related pages
+        type: select
+        description: Optional. Up to four landing pages to link at the foot of the article.
+        options:
+          multiple: true
+          values:
+            - {
+                value: industries/financial-services-insurance,
+                label: "Industry: Financial services and insurance",
+              }
+            - { value: industries/marketplaces-ecommerce, label: "Industry: Marketplaces and e-commerce" }
+            - { value: industries/b2b-saas, label: "Industry: B2B SaaS" }
+            - { value: industries/professional-services, label: "Industry: Professional services" }
+            - { value: teams/ceos-founders-boards, label: "Team: CEOs, founders and boards" }
+            - { value: teams/product-technology-leaders, label: "Team: Product and technology leaders" }
+            - { value: teams/operations-customer-service, label: "Team: Operations and customer service" }
+            - { value: use-cases/ai-strategy-for-boards, label: "Use case: AI strategy for boards" }
+            - { value: use-cases/ai-transformation-rescue, label: "Use case: AI transformation rescue" }
+            - { value: use-cases/ai-operating-model, label: "Use case: AI operating model" }
+            - { value: use-cases/ai-governance, label: "Use case: AI governance" }
+      - name: faq
+        label: Questions and answers
+        type: object
+        list:
+          max: 8
+          collapsible:
+            collapsed: true
+            summary: "{index}. {q}"
+        description: >-
+          Optional. Up to eight questions readers ask, each with a short answer that makes sense on its
+          own. Shown at the foot of the article and marked up for search.
+        fields:
+          - name: q
+            label: Question
+            type: string
+            required: true
+          - name: a
+            label: Answer
+            type: text
+            required: true
+      - name: body
+        label: Article
+        type: rich-text
+        options:
+          format: markdown

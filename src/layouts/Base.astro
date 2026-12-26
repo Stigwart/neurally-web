@@ -59,6 +59,8 @@ const nodes = [
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
+    {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
+    {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
     <meta name="theme-color" content={tone === "light" ? "#FAF8F4" : "#121211"} />
 
     <meta property="og:type" content={ogType} />
@@ -78,6 +80,7 @@ const nodes = [
 
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Neurally Insights" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={instrument} crossorigin />

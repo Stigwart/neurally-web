@@ -27,7 +27,7 @@ Business documentation is the source of truth and lives in Google Drive (`ventur
 ## Capabilities and Constraints
 
 - Core pages: Home, Approach, Services, About, Contact, Assessment, Privacy, 404.
-- Landing pages by industry, team and use case, and an Insights section with articles. These are Markdown files validated by a schema. Stuart has authorised adding more where a page is substantive and distinct.
+- Landing pages by industry, team and use case, and an Insights section with articles. These are Markdown files validated by a schema. Stuart has authorised adding more where a page is substantive and distinct. Articles are written to be found: each opens with a direct answer, uses question headings and carries FAQs. Stuart edits them through Pages CMS (`.pages.yml`).
 - Engagement ladder: free discovery call; AI Opportunity Workshop (1 day, £2,500, credited against a Diagnostic or Deep Dive booked within 60 days); AI Advantage Diagnostic (1 week, £6,000); AI Transformation Deep Dive (2 weeks, £12,500). Operating-model design is a fixed fee once scoped. Implementation support, transformation leadership, AI training and advisory are quoted after scoping.
 - Neurally never sells software or resells tools; client teams or chosen partners do the build.
 - British English (en-GB).
@@ -42,7 +42,7 @@ Name: Neurally. The logo mark and founder headshot are in `src/assets/` and `pub
 
 ## Evidence on Hand
 
-- Career evidence from pre-Neurally roles (About page), with figures from the Drive overview. It must stay labelled as pre-Neurally career outcomes, not client results.
+- Career experience from pre-Neurally roles (Home and About), described by the type of work only. By Stuart's instruction (26 December 2026) no specific figures from past roles appear on the site. A scrolling gallery names his past employers, labelled as past employers and not clients. An illustrative example Workshop summary (`/services/example-workshop-summary/`) shows what a deliverable looks like; the company in it is invented and the page says so.
 - No Neurally client case studies, testimonials or endorsements exist. Do not fabricate them. There is no endorsements section; do not add one until real endorsements exist.
 
 ## Product Principles

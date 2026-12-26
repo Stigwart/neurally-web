@@ -7,6 +7,7 @@ import Beat from "../components/Beat.astro";
 import Glow from "../components/Glow.astro";
 import Button from "../components/Button.astro";
 import Cta from "../components/Cta.astro";
+import Experience from "../components/Experience.astro";
 import { site } from "../data/site";
 import { person } from "../lib/schema";
 import portrait from "../assets/stuart-davis.jpg";
@@ -17,7 +18,7 @@ const crumbs = [
 ];
 
 const facts = [
-  { term: "What we are", detail: "An AI and business transformation advisory" },
+  { term: "What we are", detail: "An AI consultancy and business transformation advisory" },
   { term: "Founded", detail: "2026, by Stuart Davis" },
   { term: "Based", detail: "United Kingdom" },
   { term: "What we sell", detail: "Advice and leadership. No software, no tools." },
@@ -65,8 +66,8 @@ const triggers = [
 ---
 
 <Base
-  title="About Neurally"
-  description="Neurally is a UK-based AI and business transformation advisory, founded by Stuart Davis in 2026. Why it exists, what it is for and how it works with leadership teams."
+  title="About Neurally and its founder, Stuart Davis"
+  description="Neurally is a UK AI consultancy and business transformation advisory, founded by Stuart Davis in 2026. Why it exists, how it works and who leads the work."
   crumbs={crumbs}
   schema={[person()]}
 >
@@ -230,12 +231,12 @@ const triggers = [
           </p>
           <p class="text-muted max-w-measure mt-4 text-lg">He leads every Neurally engagement himself.</p>
         </div>
-        <p class="text-faint mt-4 text-sm">Career before Neurally, not Neurally client work.</p>
         <Button href={site.linkedin} external variant="secondary" class="mt-8">
           Stuart on LinkedIn
         </Button>
       </div>
     </div>
+    <Experience class="mt-14" />
   </Section>
 
   <Cta />

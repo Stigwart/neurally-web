@@ -131,29 +131,108 @@ career figures need `evidence` (which adds the "before Neurally" caveat
 automatically); if the sector is a focus area and not a track record, say so
 with `focusAreaNote`.
 
-## Add an article
+## Write and edit articles
+
+Articles live in `src/content/insights/`, one file each. There are two ways
+to work on them. Both end in the same place.
+
+### In the editor (no code)
+
+The site is set up for [Pages CMS](https://pagescms.org), a free editing
+screen that saves straight to this repository. Nothing is installed on the
+site and visitors never touch it.
+
+**First time only**
+
+1. Go to <https://app.pagescms.org> and choose **Sign in with GitHub**.
+2. When asked, install the Pages CMS app on the `neurally-web` repository
+   only.
+3. Open `neurally-web` from the list. **Insights articles** is in the left
+   menu.
+
+**To write a new article**
+
+1. At the top of the left menu is the branch name. Click it and create a new
+   branch, for example `article-ai-policy`. This keeps your work off the live
+   site until you are ready.
+2. Open **Insights articles** and choose **Add an entry**.
+3. Fill in the form. Each field says what it is for. The ones that matter
+   most for search:
+   - **Title**: phrase it the way someone would type it into Google.
+   - **The short answer**: two or three sentences that answer the question
+     on their own. Search engines and AI assistants quote this.
+   - **Questions and answers**: the follow-up questions a reader would ask.
+4. Leave **Draft** switched on until it is ready. Press **Save**.
+5. To publish, switch **Draft** off and save. Then open the repository on
+   GitHub, where a banner offers **Compare & pull request**. Open the pull
+   request, wait for the green tick and the preview link, read the preview,
+   and press **Merge**. The live site updates a minute or two later.
+
+**To edit an existing article**, do the same on a new branch: open the
+article, change it, set **Updated date** if the change is real, and save.
+
+Saving on the `main` branch publishes immediately, with no preview and no
+checks. Only do that with **Draft** switched on, or for a typo.
+
+Writing guidance: start each section with the answer, use a question as the
+heading where one fits, keep paragraphs short, and use a table when you are
+comparing things. Don't include figures from past roles or anything that reads
+as a client result (see `CLAUDE.md`).
+
+### In a file
 
 1. Create `src/content/insights/your-title.md`. The file name is the URL.
 2. Front matter:
 
    ```yaml
    ---
-   title: The title
+   title: The question, as a reader would ask it
+   seoTitle: Optional shorter title for search, 62 characters at most
    description: 110 to 165 characters for search results.
    standfirst: One or two sentences under the title.
+   answer: The direct answer in two or three sentences, 80 to 420 characters.
    published: 2026-12-01
    tags: [Operating model]
    stage: design # optional: decide, design, deliver or embed
-   readingMinutes: 6
    related: [use-cases/ai-operating-model]
+   faq:
+     - q: A question a reader would ask?
+       a: A short answer that makes sense on its own.
+   draft: true
    ---
    ```
 
 3. Write the article in Markdown. Use `##` for section headings.
-4. It appears on `/insights/`, on its tag pages and in `/rss.xml`. Set
-   `draft: true` to keep it off the site.
+4. Remove `draft: true` to publish. The article then appears on `/insights/`,
+   on its topic pages, in `/rss.xml`, in `/llms.txt` and in the sitemap.
+   Reading time is worked out from the length.
+5. Add its address to `articlePages` in `tests/pages.ts` so the tests cover
+   it.
 
 Use `.mdx` instead of `.md` if you need a component inside an article.
+
+If you add a field to the article schema in `src/content.config.ts`, add it
+to `.pages.yml` too, or the editor won't show it.
+
+## Search and AI assistants
+
+- Every page has a title, description, canonical address and structured data
+  (`src/lib/schema.ts`). Articles add `Article` and `FAQPage` data.
+- `/llms.txt` is a plain-text guide to the site for AI assistants, built from
+  the site's own data in `src/pages/llms.txt.ts`.
+- `public/robots.txt` allows all crawlers, including AI ones, by name.
+- Ownership codes for Google Search Console and Bing go in
+  `verification` in `src/data/site.ts`.
+- GoatCounter counts enquiries as events: `book-call/<page>`,
+  `email-click/<page>`, `contact-form-sent`, `assessment-complete/<result>`
+  and `assessment-results-sent`.
+- The steps that happen outside this repository (Search Console, Google
+  Business Profile, directories) are in `docs/search-presence-checklist.md`.
+
+## Employer logos
+
+The scrolling row of past employers shows names in type. To show a logo, add
+a file to `src/assets/logos/` as described in the README there.
 
 ## Change the design tokens
 

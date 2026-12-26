@@ -13,6 +13,7 @@
     "prefer-native-element": "off",
     "no-raw-characters": "off",
     "tel-non-breaking": "off",
-    "empty-heading": "off"
+    "empty-heading": "off",
+    "valid-id": ["error", { "relaxed": true }]
   }
 }
