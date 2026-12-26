@@ -54,22 +54,22 @@ entry:
 evidence:
   heading: Where this comes from.
   items:
-    - figure: 50%
-      label: reduction in discovery-to-development time reported after the product lifecycle was redesigned around AI
+    - title: A product lifecycle redesigned around AI
+      label: Rebuilt how a product organisation moves from discovery to development, with AI in the workflow
       where: Compare the Market
-    - figure: ~50
-      label: people given a single view of roadmaps, commitments and dependencies by new Product AI and Product Operations functions
+    - title: New product AI and operations functions
+      label: Built both functions, giving the product organisation a single view of roadmaps, commitments and dependencies
       where: Compare the Market
-    - figure: "46"
-      label: people led across London, Warsaw and Kosovo, with profit-and-loss accountability
+    - title: Multi-site teams with P&L accountability
+      label: Led product teams across London, Warsaw and Kosovo, with profit-and-loss accountability
       where: Fresha
 faq:
   - q: Are you a peer or a consultant?
     a: A peer who now advises. Stuart was Head of Product for Data, AI, Apps and Operations at Compare the Market and Head of Product for Banking and Payments at Fresha. He has run the function you run.
   - q: Can you join as a fractional or interim leader?
     a: Yes. Transformation Leadership is embedded, fractional or interim leadership of the change, for a fixed term, typically three to six months, and a fixed outcome. It ends with capability handed to your team.
-  - q: What was the 50% figure?
-    a: At Compare the Market, a 50% reduction in discovery-to-development time was reported for the product lifecycle after it was redesigned around AI. It is a reported outcome from a role Stuart held before Neurally, not a promise about your organisation.
+  - q: Has Stuart redesigned a product organisation around AI himself?
+    a: Yes, in a previous role. At Compare the Market he rebuilt how the product organisation moves from discovery to development with AI in the workflow, and built its product AI and product operations functions. That is career experience from before Neurally, not a promise about your organisation.
   - q: Will you tell us which model or vendor to use?
     a: We help you choose and brief partners and have no commercial tie to any of them. The choice follows from the work you have decided to do.
   - q: Do you work with the CEO or with me?

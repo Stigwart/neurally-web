@@ -55,11 +55,11 @@ entry:
 evidence:
   heading: Where this comes from.
   items:
-    - figure: First
-      label: ChatGPT app for insurance, alongside the company's first consumer AI assistant, launched within FCA and Consumer Duty rules
+    - title: Consumer AI in a regulated market
+      label: Led the launch of the company's first consumer AI assistant and the first ChatGPT app for insurance, within FCA and Consumer Duty rules
       where: Compare the Market
-    - figure: 500,000
-      label: users added by an Open Banking credit product, with 60% monthly retention
+    - title: An Open Banking credit product
+      label: Led an Open Banking product for a consumer credit marketplace, from launch to regular use
       where: ClearScore
 faq:
   - q: Do you give regulatory or legal advice?

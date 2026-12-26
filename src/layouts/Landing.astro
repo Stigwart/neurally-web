@@ -151,7 +151,7 @@ const sub = (heading: string) => (restates.test(heading) ? undefined : heading);
     </div>
   </Section>
 
-  <!-- Career evidence, where relevant -->
+  <!-- Career experience, where relevant -->
   {d.evidence && (
     <Section
       glow={{ side: "left", colours: ["deliver", "decide"] }}
@@ -160,15 +160,15 @@ const sub = (heading: string) => (restates.test(heading) ? undefined : heading);
     >
       <div class="max-w-3xl" data-reveal>
         <h2 id="evidence-heading" class="text-headline">
-          Career evidence
+          Relevant experience
         </h2>
         {sub(d.evidence.heading) && <p class="mt-4 max-w-3xl text-xl">{sub(d.evidence.heading)}</p>}
       </div>
       <dl class="rows mt-10">
         {d.evidence.items.map((item, i) => (
           <div class="row grid gap-x-8 gap-y-1 md:grid-cols-12" data-reveal style={`--i:${i}`}>
-            <dt class="font-display text-figure tabular-nums md:col-span-4">{item.figure}</dt>
-            <dd class="md:col-span-8 md:self-center">
+            <dt class="font-display text-title md:col-span-4">{item.title}</dt>
+            <dd class="md:col-span-8">
               <span class="text-muted text-lg">{item.label}</span>
               <span class="text-faint text-sm mt-1 block">{item.where}, before Neurally</span>
             </dd>

@@ -5,6 +5,9 @@ import { engagementIds } from "./data/engagements";
 
 const stage = z.enum(["decide", "design", "deliver", "embed"]);
 
+/** The article editor saves an emptied field as "" or null. Treat both as not set. */
+const blank = (value: unknown) => (value === "" || value === null ? undefined : value);
+
 /**
  * One schema for every landing page (industries, teams, use cases).
  * A new page is one Markdown file with this front matter. No code.
@@ -60,12 +63,15 @@ const landing = z.object({
     body: z.string(),
     alsoConsider: z.enum(engagementIds).optional(),
   }),
-  /** Optional career evidence. Always rendered with the pre-Neurally caveat. */
+  /**
+   * Optional career experience, in general terms. No figures from past roles.
+   * Always rendered with the pre-Neurally caveat.
+   */
   evidence: z
     .object({
       heading: z.string(),
       items: z
-        .array(z.object({ figure: z.string(), label: z.string(), where: z.string() }))
+        .array(z.object({ title: z.string().max(60), label: z.string(), where: z.string() }))
         .min(1)
         .max(4),
     })
@@ -91,17 +97,31 @@ const insights = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/insights" }),
   schema: z.object({
     title: z.string(),
-    seoTitle: z.string().max(62).optional(),
+    seoTitle: z.preprocess(blank, z.string().max(62).optional()),
     description: z.string().min(110).max(165),
     /** The standfirst under the title. */
     standfirst: z.string(),
+    /**
+     * The direct answer to the question the article is about, in two or three
+     * sentences. Shown in a box under the title and read by search and AI
+     * assistants, so it must make sense on its own.
+     */
+    answer: z.preprocess(blank, z.string().min(80).max(420).optional()),
     published: z.coerce.date(),
-    updated: z.coerce.date().optional(),
+    updated: z.preprocess(blank, z.coerce.date().optional()),
     tags: z.array(z.string()).min(1).max(4),
-    stage: stage.optional(),
-    readingMinutes: z.number().int().positive(),
-    related: z.array(z.string()).max(4).default([]),
-    draft: z.boolean().default(false),
+    stage: z.preprocess(blank, stage.optional()),
+    /** Leave out to have it worked out from the word count. */
+    readingMinutes: z.preprocess(blank, z.number().int().positive().optional()),
+    /** Landing pages to link at the foot: "collection/slug". */
+    related: z.array(z.string()).max(4).nullish(),
+    /** Questions and answers shown at the foot and marked up for search. */
+    faq: z
+      .array(z.object({ q: z.string(), a: z.string() }))
+      .max(8)
+      .nullish(),
+    /** Drafts are built in no page, feed or sitemap. */
+    draft: z.boolean().nullish(),
   }),
 });
 

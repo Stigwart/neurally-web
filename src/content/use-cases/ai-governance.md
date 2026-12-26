@@ -54,8 +54,8 @@ entry:
 evidence:
   heading: Where this comes from.
   items:
-    - figure: First
-      label: ChatGPT app for insurance, and the company's first consumer AI assistant, launched in an FCA and Consumer Duty environment
+    - title: Consumer AI under FCA rules
+      label: Led the launch of the company's first consumer AI assistant and the first ChatGPT app for insurance, in an FCA and Consumer Duty environment
       where: Compare the Market
 faq:
   - q: Do you provide an AI governance framework?
