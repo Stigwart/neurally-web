@@ -3,11 +3,11 @@ name: Financial services & insurance
 headline: AI in a regulated business.
 headlineSecond: Built to survive the board, the regulator and the customer.
 seoTitle: AI advisory for financial services and insurance
-description: AI strategy and operating-model advice for FCA-regulated firms, with Consumer Duty, conduct risk and accountability designed in from the first decision.
-lede: In financial services and insurance, the question is rarely whether AI can do the task. It is whether you can show who is accountable, that customers get good outcomes, and that the numbers are real.
-summary: Consumer Duty, conduct risk and board scrutiny, designed in before anything is built.
+description: AI advice for insurers, brokers, lenders, investment, wealth and advice firms, with Consumer Duty, conduct risk and accountability designed in from the start.
+lede: For insurers, brokers, lenders, investment and wealth managers and financial advice firms, the question is rarely whether AI can do the task. It is whether you can show who is accountable, that customers get good outcomes, and that the numbers are real.
+summary: Insurers, brokers, lenders, investment, wealth and advice firms. Consumer Duty, conduct risk and board scrutiny, designed in before anything is built.
 order: 1
-updated: 2026-11-15
+updated: 2026-12-27
 situation:
   heading: If you lead a regulated firm, this may sound familiar.
   quotes:
@@ -62,6 +62,8 @@ evidence:
       label: Led an Open Banking product for a consumer credit marketplace, from launch to regular use
       where: ClearScore
 faq:
+  - q: Which finance businesses do you work with?
+    a: Insurers, brokers, lenders, payments companies, investment and wealth managers, pension providers and financial advice firms, usually with 50 to 1,000 people. The products differ, but the questions are close. Where can AI help, who is accountable, and can you show that customers get good outcomes?
   - q: Do you give regulatory or legal advice?
     a: No. We design products, workflows and operating models with Consumer Duty, conduct risk, UK GDPR and the EU AI Act in view, and work alongside your compliance and legal teams. Formal regulatory and legal advice stays with them and with your counsel.
   - q: Have you done this inside a regulated firm?
