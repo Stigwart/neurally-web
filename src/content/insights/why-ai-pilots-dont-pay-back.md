@@ -5,6 +5,7 @@ description: Most AI pilots work and still return nothing. The cause is rarely t
 standfirst: The pilot worked. The demo was good. A year later nothing in the accounts has moved. The reason is usually found in the business around the pilot.
 answer: Most AI pilots work and still return nothing, because the business around them stays the same. Three gaps explain it. Nobody made an investment decision with a measure attached, the work around the pilot was never redesigned, and no one owns the result. Fix those before the pilot starts and it ends in a clear decision to proceed, adapt or stop.
 published: 2026-11-10
+updated: 2026-12-26
 tags: [From pilot to value, Investment decisions]
 stage: deliver
 related: [use-cases/ai-transformation-rescue, teams/ceos-founders-boards]

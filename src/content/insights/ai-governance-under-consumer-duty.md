@@ -5,6 +5,7 @@ description: The FCA has no separate rulebook for AI. Consumer Duty already appl
 standfirst: There is no separate FCA rulebook for AI, and firms waiting for one are waiting for the wrong thing. The Consumer Duty already asks the questions that matter.
 answer: The FCA has no separate rulebook for AI. Its approach is outcomes-focused and largely technology-neutral, so the Consumer Duty already applies wherever AI affects retail customers. In practice that means designing for the four outcomes from the start, naming who is accountable, and keeping evidence that customers are getting good outcomes. This is a practitioner's view, not regulatory advice.
 published: 2026-10-27
+updated: 2026-12-26
 tags: [Governance, Financial services]
 stage: decide
 related: [use-cases/ai-governance, industries/financial-services-insurance]
