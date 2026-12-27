@@ -231,8 +231,9 @@ to `.pages.yml` too, or the editor won't show it.
 
 ## Employer logos
 
-The scrolling row of past employers shows names in type. To show a logo, add
-a file to `src/assets/logos/` as described in the README there.
+The scrolling row of past employers shows a logo where a file exists in
+`src/assets/logos/` and the name in type where one does not. The README there
+lists the files, where each came from and how to add one.
 
 ## Change the design tokens
 
