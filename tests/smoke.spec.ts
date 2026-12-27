@@ -68,6 +68,18 @@ test("sitemap and robots are published", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap-0.xml")).text();
   expect(sitemap).toContain("https://www.neurally.co.uk/use-cases/ai-governance/");
   expect(sitemap).not.toContain(".html");
+  // Articles and the hub carry the date they last changed.
+  expect(sitemap).toMatch(/\/insights\/shadow-ai\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}/);
+  expect(sitemap).toMatch(/\/insights\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}/);
+});
+
+test("topic pages work for visitors but stay out of search", async ({ page, request }) => {
+  await watch(page);
+  const response = await page.goto("/insights/tags/governance/");
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  expect(sitemap).not.toContain("/insights/tags/");
 });
 
 test("feed and the guide for AI assistants are published", async ({ request }) => {

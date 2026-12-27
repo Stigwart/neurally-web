@@ -220,6 +220,10 @@ to `.pages.yml` too, or the editor won't show it.
   (`src/lib/schema.ts`). Articles add `Article` and `FAQPage` data.
 - `/llms.txt` is a plain-text guide to the site for AI assistants, built from
   the site's own data in `src/pages/llms.txt.ts`.
+- The sitemap gives each article the date it last changed: `updated` if set,
+  else `published`. Set `updated` when you revise an article.
+- Topic pages (`/insights/tags/…`) are lists of links, so they are `noindex`
+  and left out of the sitemap. Visitors can still use them.
 - `public/robots.txt` allows all crawlers, including AI ones, by name.
 - Ownership codes for Google Search Console and Bing go in
   `verification` in `src/data/site.ts`.

@@ -5,6 +5,7 @@ description: Every workflow has work that should stay with a person, work AI sho
 standfirst: Most organisations never decide which work stays with a person. The tools decide for them, one team at a time. Here is a way to make the choice on purpose.
 answer: For each piece of work there are four possible answers. It stays with a person, AI assists a person, AI does it within agreed limits, or it stops altogether. Decide by asking what the work is for, what happens when it goes wrong and who is accountable. Write the answer down, name an owner and review it as the tools change.
 published: 2026-11-03
+updated: 2026-12-26
 tags: [Operating model, Human judgement]
 stage: design
 related: [use-cases/ai-operating-model, teams/operations-customer-service]
