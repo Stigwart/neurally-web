@@ -19,7 +19,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Do you stay through to delivery?",
-    a: "Yes. We can work with you from the first decision until the change is live and your team runs it. We lead the agreed transformation work and support implementation hands-on: specifying pilots, choosing and briefing build partners, and working alongside your teams on the first releases. Your teams or specialist partners write the software. We do not sell software or resell tools, so our advice on what to build has nothing to sell.",
+    a: "Yes. We can work with you from the first decision until the change is live and your team runs it. We lead the agreed transformation work and support implementation hands-on: specifying pilots, choosing and briefing build partners, and working alongside your teams on the first releases. Your teams or specialist partners write the software. We do not resell other companies' tools or take commission, so our advice on what to build does not favour a supplier.",
   },
   {
     q: "How is this different from a large consultancy?",
@@ -53,8 +53,8 @@ export const approachFaq: FaqItem[] = [
     a: "Where a product or workflow could fall into an EU AI Act risk category, it is flagged early, while the design can still change. Data use, retention and third-party processing under UK GDPR are covered in scoping. We are not a law firm, so formal legal advice stays with your counsel.",
   },
   {
-    q: "Do you sell software or resell AI tools?",
-    a: "No. Training and implementation support are tied to the changes agreed with you. They are not off-the-shelf courses or standalone builds, and no tool vendor pays us.",
+    q: "Do you resell AI tools or take commission?",
+    a: "No. We do not resell other companies' tools, and no tool vendor pays us. Training and implementation support are tied to the changes agreed with you. They are not off-the-shelf courses or standalone builds.",
   },
 ];
 

@@ -60,7 +60,7 @@ faq:
   - q: Do you provide AI training for fee earners?
     a: Yes. Training is built around your own work and governance, with a leadership session on judging opportunities, value and risk, and team sessions that use real work.
   - q: Which tools should we buy?
-    a: We do not sell or resell tools, so we have no preference to push. Tool choices follow from the redesigned work, and you get help choosing and briefing suppliers.
+    a: We do not resell other companies' tools or take commission, so we have no supplier to push. Tool choices follow from the redesigned work, and you get help choosing and briefing suppliers.
 related:
   - teams/ceos-founders-boards
   - use-cases/ai-operating-model

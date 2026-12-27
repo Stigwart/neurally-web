@@ -26,7 +26,7 @@ decisions:
     - title: What the value really is
       body: Faster handling creates capacity. It is a cost saving only when spending falls. Boards in regulated firms tend to ask, so the business case keeps the two apart.
     - title: What to build, buy or leave alone
-      body: We sell no software, so advice on vendors and partners has nothing behind it. Third-party processing and data retention are covered in scoping.
+      body: We don't resell other companies' tools or take commission, so we have no supplier to push. Third-party processing and data retention are covered in scoping.
 risks:
   heading: What tends to go wrong.
   items:

@@ -25,7 +25,7 @@ decisions:
     - title: What happens to operational cost
       body: AI-assisted service and operations release capacity. That becomes a saving only when spending is reduced or avoided, so plan what the capacity is for.
     - title: Build, buy or partner
-      body: Some capabilities belong in your product. Others are better bought. We sell neither, and help you choose and brief the partners who build.
+      body: Some capabilities belong in your product. Others are better bought. We don't build it for you or resell anyone's tools, and we help you choose and brief the partners who build.
 risks:
   heading: What tends to go wrong.
   items:
