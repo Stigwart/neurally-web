@@ -1,9 +1,8 @@
 ---
 /**
  * Stuart's background in general terms: the kinds of work he has led and the
- * companies he worked for. No figures. Always carries the pre-Neurally note.
+ * companies he worked for. No figures.
  */
-import CareerNote from "./CareerNote.astro";
 import EmployerGallery from "./EmployerGallery.astro";
 import { experience } from "../data/career";
 
@@ -30,6 +29,5 @@ const attr = motion === "rise" ? { "data-rise": "" } : { "data-reveal": "" };
   </ul>
   <div class="mt-10" {...attr}>
     <EmployerGallery />
-    <CareerNote class="mt-4" />
   </div>
 </div>

@@ -69,7 +69,7 @@ faq:
   - q: Can you join as a fractional or interim leader?
     a: Yes. Transformation Leadership is embedded, fractional or interim leadership of the change, for a fixed term, typically three to six months, and a fixed outcome. It ends with capability handed to your team.
   - q: Has Stuart redesigned a product organisation around AI himself?
-    a: Yes, in a previous role. At Compare the Market he rebuilt how the product organisation moves from discovery to development with AI in the workflow, and built its product AI and product operations functions. That is career experience from before Neurally, not a promise about your organisation.
+    a: Yes, in a previous role. At Compare the Market he rebuilt how the product organisation moves from discovery to development with AI in the workflow, and built its product AI and product operations functions.
   - q: Will you tell us which model or vendor to use?
     a: We help you choose and brief partners and have no commercial tie to any of them. The choice follows from the work you have decided to do.
   - q: Do you work with the CEO or with me?

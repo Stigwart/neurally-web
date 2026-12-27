@@ -65,7 +65,6 @@ const landing = z.object({
   }),
   /**
    * Optional career experience, in general terms. No figures from past roles.
-   * Always rendered with the pre-Neurally caveat.
    */
   evidence: z
     .object({

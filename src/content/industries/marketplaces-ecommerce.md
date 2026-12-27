@@ -65,7 +65,7 @@ evidence:
       where: Gumtree
 faq:
   - q: Have you worked in marketplaces?
-    a: Yes, as an operator. Stuart led product at Gumtree, Not On The High Street and ClearScore, and worked on search at HouseTrip, a holiday-rental marketplace. Those are roles held before Neurally, not Neurally client engagements.
+    a: Yes, as an operator. Stuart led product at Gumtree, Not On The High Street and ClearScore, and worked on search at HouseTrip, a holiday-rental marketplace.
   - q: Do you build recommendation or search systems?
     a: We do not write the software ourselves, but we stay with the work until it is live. We help you decide what is worth building, specify pilots and acceptance criteria, help you choose and brief the teams or partners who build, and work alongside them on the first releases.
   - q: We are smaller than the companies you worked at. Is that a problem?

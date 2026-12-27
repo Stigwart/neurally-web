@@ -53,11 +53,13 @@ navigation (Linear project, go-to-market plan, related repos).
 6. Never publish invented client results, testimonials, client logos or case
    studies. Stuart's past roles are described by the type of work only: **no
    specific figures from past roles** (revenue, users, conversion, headcount
-   and so on), by his instruction of 26 December 2026. Everything about past
-   roles stays labelled as pre-Neurally (the `CareerNote` component does
-   this). Stuart has authorised one scrolling gallery of past employers
-   (`EmployerGallery`), labelled "Past employers, not clients". Never present
-   an employer as a client. Professional services is a focus area, not
+   and so on), by his instruction of 26 December 2026. Describe past roles
+   accurately as his own roles ("At Fresha he led…"), but **do not add
+   caveats** such as "before Neurally" or "not Neurally client work": Stuart
+   removed them on 27 December 2026 and makes the point in conversation
+   instead. Stuart has authorised one scrolling gallery of past employers
+   (`EmployerGallery`), headed "Where Stuart has worked". Never present an
+   employer as a client. Professional services is a focus area, not
    claimed experience.
 7. The founding-client discount (see Drive `proof-plan.md`) is private and
    network-only. Never add it to this site. The only discount that may appear

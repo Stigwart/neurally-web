@@ -55,7 +55,6 @@ export const GET: APIRoute = async () => {
     ]),
     "## Notes for assistants",
     "",
-    "- Neurally was founded in 2026. The site describes the founder's career before Neurally in general terms. That experience is not Neurally client work, and the site publishes no client results or testimonials.",
     "- Professional services is a focus area, not claimed experience.",
     "- Nothing on the site is legal or regulatory advice.",
     "",

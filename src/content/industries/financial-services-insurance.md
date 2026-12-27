@@ -65,7 +65,7 @@ faq:
   - q: Do you give regulatory or legal advice?
     a: No. We design products, workflows and operating models with Consumer Duty, conduct risk, UK GDPR and the EU AI Act in view, and work alongside your compliance and legal teams. Formal regulatory and legal advice stays with them and with your counsel.
   - q: Have you done this inside a regulated firm?
-    a: Stuart has, as an employee. At Compare the Market he wrote the consumer AI strategy, won board backing and launched the company's first consumer AI assistant and the first ChatGPT app for insurance, within an FCA and Consumer Duty environment. That is career experience from before Neurally, not a Neurally client result.
+    a: Stuart has, as an employee. At Compare the Market he wrote the consumer AI strategy, won board backing and launched the company's first consumer AI assistant and the first ChatGPT app for insurance, within an FCA and Consumer Duty environment.
   - q: How do you treat Consumer Duty in practice?
     a: Opportunities and designs are tested against Consumer Duty outcomes and conduct risk before they reach a board. Every workflow redesign names who is accountable when AI is involved, what stays with a person, and how a decision can be reviewed and reversed.
   - q: We already have a model risk framework. Does this replace it?

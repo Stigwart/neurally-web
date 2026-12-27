@@ -77,7 +77,7 @@ Before I started Neurally I led the launch of Compare the Market's first consume
 
 The lesson I took from it is about timing. When compliance and risk colleagues are in the room while the product is being shaped, their questions improve it. When they see it for the first time at the end, the same questions feel like obstacles, and everyone loses weeks.
 
-That is career experience, not a Neurally client result. But it is why I treat governance as part of the design work in every engagement, and why the [AI Transformation Deep Dive](/services/#deep-dive) includes a governance and risk view next to the plan a board is asked to approve.
+It is why I treat governance as part of the design work in every engagement, and why the [AI Transformation Deep Dive](/services/#deep-dive) includes a governance and risk view next to the plan a board is asked to approve.
 
 ## Other rules still apply
 

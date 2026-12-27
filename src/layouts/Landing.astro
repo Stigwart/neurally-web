@@ -8,7 +8,6 @@ import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Faq from "../components/Faq.astro";
 import LinkCards from "../components/LinkCards.astro";
-import CareerNote from "../components/CareerNote.astro";
 import Cta from "../components/Cta.astro";
 import { site } from "../data/site";
 import { stages } from "../data/stages";
@@ -170,12 +169,11 @@ const sub = (heading: string) => (restates.test(heading) ? undefined : heading);
             <dt class="font-display text-title md:col-span-4">{item.title}</dt>
             <dd class="md:col-span-8">
               <span class="text-muted text-lg">{item.label}</span>
-              <span class="text-faint text-sm mt-1 block">{item.where}, before Neurally</span>
+              <span class="text-faint text-sm mt-1 block">{item.where}</span>
             </dd>
           </div>
         ))}
       </dl>
-      <CareerNote class="mt-5" />
     </Section>
   )}
   {d.focusAreaNote && (

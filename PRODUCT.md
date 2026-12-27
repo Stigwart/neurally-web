@@ -42,7 +42,7 @@ Name: Neurally. The logo mark and founder headshot are in `src/assets/` and `pub
 
 ## Evidence on Hand
 
-- Career experience from pre-Neurally roles (Home and About), described by the type of work only. By Stuart's instruction (26 December 2026) no specific figures from past roles appear on the site. A scrolling gallery names his past employers, labelled as past employers and not clients. An illustrative example Workshop summary (`/services/example-workshop-summary/`) shows what a deliverable looks like; the company in it is invented and the page says so.
+- Career experience from Stuart's past roles (Home and About), described by the type of work only. By Stuart's instruction (26 December 2026) no specific figures from past roles appear on the site. A scrolling gallery names his past employers under the heading "Where Stuart has worked". By his instruction (27 December 2026) the site carries no "before Neurally" or "not client work" caveats; employers are never presented as clients. An illustrative example Workshop summary (`/services/example-workshop-summary/`) shows what a deliverable looks like; the company in it is invented and the page says so.
 - No Neurally client case studies, testimonials or endorsements exist. Do not fabricate them. There is no endorsements section; do not add one until real endorsements exist.
 
 ## Product Principles

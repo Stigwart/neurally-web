@@ -1,7 +1,7 @@
 # Employer logos
 
 The scrolling gallery on the home and About pages shows the companies Stuart
-worked for before Neurally. Each name is set in type until a logo file exists
+has worked for. Each name is set in type until a logo file exists
 here.
 
 To show a real logo, add one file per company, named exactly as below. SVG is

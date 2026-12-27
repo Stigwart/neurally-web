@@ -120,7 +120,7 @@ test("employer gallery names past employers and can be paused", async ({ page })
   await watch(page);
   await page.goto("/about/");
   const gallery = page.locator(".employers");
-  await expect(gallery).toContainText("Past employers, not clients");
+  await expect(gallery).toContainText("Where Stuart has worked");
   await expect(gallery.getByRole("listitem")).toHaveCount(8);
   const track = gallery.locator(".employers-track").first();
   await expect(track).toHaveCSS("animation-play-state", "running");

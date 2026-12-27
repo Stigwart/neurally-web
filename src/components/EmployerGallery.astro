@@ -1,6 +1,6 @@
 ---
 /**
- * A slow scrolling row of the companies Stuart worked for before Neurally.
+ * A slow scrolling row of the companies Stuart has worked for.
  * A logo file in src/assets/logos/ named after the employer's slug is used
  * when present; otherwise the name is set in type.
  *
@@ -32,7 +32,7 @@ const items = employers.map((e) => ({ ...e, logo: logos.get(e.slug) }));
 
 <div class:list={["employers", className]}>
   <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-    <p class="text-muted text-sm">Where Stuart worked before Neurally. Past employers, not clients.</p>
+    <p class="text-muted text-sm">Where Stuart has worked</p>
     <label class="employers-pause text-muted text-sm">
       <input type="checkbox" class="accent-fg size-4" />
       Pause

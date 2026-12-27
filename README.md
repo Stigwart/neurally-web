@@ -127,8 +127,8 @@ The page appears in the navigation, the footer, its hub, the sitemap, and gets
 its own Open Graph image. No code changes are needed.
 
 Rules that still apply: no invented client results, testimonials or logos;
-career figures need `evidence` (which adds the "before Neurally" caveat
-automatically); if the sector is a focus area and not a track record, say so
+no figures from past roles (the optional `evidence` block describes the type
+of work and names the employer); if the sector is a focus area and not a track record, say so
 with `focusAreaNote`.
 
 ## Write and edit articles

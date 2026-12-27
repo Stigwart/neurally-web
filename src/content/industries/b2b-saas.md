@@ -67,7 +67,7 @@ faq:
   - q: Do you help with AI product strategy or only internal use of AI?
     a: Both. For a software business they are linked. We work on what AI should do in the product and what it earns, and on how the product organisation itself should work now that AI is part of it.
   - q: Have you built AI products yourself?
-    a: Stuart has, in previous roles. At Fresha he led a machine-learning and AI data product from idea to a paid subscription. At Compare the Market he launched the company's first consumer AI assistant. That is career experience from before Neurally.
+    a: Stuart has, in previous roles. At Fresha he led a machine-learning and AI data product from idea to a paid subscription. At Compare the Market he launched the company's first consumer AI assistant.
   - q: Can you act as an interim or fractional product leader?
     a: Yes, through Transformation Leadership. It is for a fixed term, typically three to six months, and a fixed outcome. It is not open-ended cover.
   - q: Do you write code or supply engineers?
