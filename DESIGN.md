@@ -164,7 +164,9 @@ does not pretend otherwise. Proof is carried by published fees, clear scope, an
 illustrative example of a deliverable, and career experience: four
 tiles describing the kinds of work Stuart has led, and one slow scrolling row
 of past employers (`EmployerGallery`), headed "Where Stuart has worked".
-The row pauses on hover, on focus and with its Pause switch, and is a static
+Their logos are drawn in one tone (`--logo-filter`: grey on a light section,
+flat white on a dark one) so the row reads as a list and no brand colour
+competes with the stage colours. The row pauses on hover, on focus and with its Pause switch, and is a static
 list when motion is reduced. No figures from past roles appear anywhere.
 
 **Home and inner pages.** The homepage is the fullest expression: a centred

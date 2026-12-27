@@ -65,16 +65,20 @@ export const timeline = [
  * Past employers, for the scrolling gallery. To show a real logo, add a file
  * named after the slug to src/assets/logos/ (see the README there). Until a
  * file exists the name is set in type.
+ *
+ * `logo` sets the height the logo is drawn at, so that the lettering in each
+ * one looks a similar size: "sm" for a single line of type, "md" for a line
+ * with a mark above it, "lg" for a stacked logo.
  */
 export const employers = [
-  { slug: "compare-the-market", name: "Compare the Market" },
-  { slug: "fresha", name: "Fresha" },
-  { slug: "clearscore", name: "ClearScore" },
-  { slug: "not-on-the-high-street", name: "Not On The High Street" },
-  { slug: "gumtree", name: "Gumtree" },
-  { slug: "housetrip", name: "HouseTrip" },
-  { slug: "bloomberg", name: "Bloomberg" },
-  { slug: "accenture", name: "Accenture" },
+  { slug: "compare-the-market", name: "Compare the Market", logo: "lg" },
+  { slug: "fresha", name: "Fresha", logo: "sm" },
+  { slug: "clearscore", name: "ClearScore", logo: "sm" },
+  { slug: "not-on-the-high-street", name: "Not On The High Street", logo: "lg" },
+  { slug: "gumtree", name: "Gumtree", logo: "sm" },
+  { slug: "housetrip", name: "HouseTrip", logo: "sm" },
+  { slug: "bloomberg", name: "Bloomberg", logo: "sm" },
+  { slug: "accenture", name: "Accenture", logo: "md" },
 ] as const;
 
 /** The kinds of work Stuart led in those roles, in general terms. */

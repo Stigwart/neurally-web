@@ -27,7 +27,8 @@ const logos = new Map(
     mod.default,
   ]),
 );
-const items = employers.map((e) => ({ ...e, logo: logos.get(e.slug) }));
+const heights = { sm: "h-6", md: "h-8", lg: "h-10" } as const;
+const items = employers.map((e) => ({ ...e, file: logos.get(e.slug), height: heights[e.logo] }));
 ---
 
 <div class:list={["employers", className]}>
@@ -43,15 +44,15 @@ const items = employers.map((e) => ({ ...e, logo: logos.get(e.slug) }));
       <ul class="employers-track" aria-hidden={copy ? "true" : undefined} data-copy={copy ? "" : undefined}>
         {items.map((item) => (
           <li class="shrink-0">
-            {item.logo ? (
+            {item.file ? (
               <img
-                src={item.logo.src}
+                src={item.file.src}
                 alt={copy ? "" : item.name}
-                width={item.logo.width}
-                height={item.logo.height}
+                width={item.file.width}
+                height={item.file.height}
                 loading="lazy"
                 decoding="async"
-                class="h-7 w-auto opacity-70 grayscale"
+                class:list={[item.height, "employers-logo w-auto max-w-none"]}
               />
             ) : (
               <span class="font-display text-title text-muted font-semibold whitespace-nowrap">
@@ -79,6 +80,12 @@ const items = employers.map((e) => ({ ...e, logo: logos.get(e.slug) }));
     min-width: 100%;
     padding-right: 3.5rem;
     animation: employers-scroll 48s linear infinite;
+  }
+  /* Third-party logos are drawn in one tone so the row reads as a list of
+     names: grey on a light section, flat white on a dark one. */
+  .employers-logo {
+    opacity: 0.75;
+    filter: var(--logo-filter);
   }
   .employers-pause {
     display: inline-flex;

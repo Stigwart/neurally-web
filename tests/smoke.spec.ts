@@ -122,6 +122,8 @@ test("employer gallery names past employers and can be paused", async ({ page })
   const gallery = page.locator(".employers");
   await expect(gallery).toContainText("Where Stuart has worked");
   await expect(gallery.getByRole("listitem")).toHaveCount(8);
+  await expect(gallery.getByRole("img", { name: "Bloomberg" })).toBeVisible();
+  await expect(gallery.getByText("ClearScore").first()).toBeVisible();
   const track = gallery.locator(".employers-track").first();
   await expect(track).toHaveCSS("animation-play-state", "running");
   await gallery.getByLabel("Pause").check();

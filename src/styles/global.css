@@ -141,6 +141,7 @@
     --accent: var(--color-decide);
     --stage: var(--color-paper);
     --hatch: rgb(250 248 244 / 0.5);
+    --logo-filter: brightness(0) invert(1);
     color-scheme: dark;
   }
 
@@ -156,6 +157,7 @@
     --accent: var(--color-decide-deep);
     --stage: var(--color-ink-900);
     --hatch: rgb(18 18 17 / 0.5);
+    --logo-filter: grayscale(1);
     color-scheme: light;
   }
 
@@ -173,6 +175,7 @@
     --accent: var(--color-decide-deep);
     --stage: var(--color-ink-900);
     --hatch: rgb(18 18 17 / 0.5);
+    --logo-filter: grayscale(1);
     color-scheme: light;
   }
 
