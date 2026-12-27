@@ -14,10 +14,14 @@ company without one has its name set in type.
 | Gumtree                | `gumtree.svg`                | gumtree.com, 27 December 2026. Recoloured cream to dark |
 | Bloomberg              | `bloomberg.svg`              | Wikimedia Commons, `New Bloomberg Logo.svg`             |
 | Accenture              | `accenture.svg`              | Wikimedia Commons, `Accenture.svg`                      |
+| ClearScore             | `clearscore.svg`             | Traced from an image Stuart supplied, 27 December 2026  |
+| HouseTrip              | `housetrip.svg`              | Traced from an image Stuart supplied, 27 December 2026  |
 
-Still set in type, because no file could be fetched: **ClearScore**
-(`clearscore.svg`) and **HouseTrip** (`housetrip.svg`). Add a file with that
-name and it replaces the text.
+The ClearScore and HouseTrip files were traced from small images, so their
+edges are softer than the others when enlarged. They are sharp at the size
+the gallery draws them. The registered-trade-mark symbol beside the
+ClearScore name was too small to trace and is left out. Replace either file
+with the company's own SVG if one becomes available.
 
 The logos are the companies' trade marks. They are shown only to say where
 Stuart has worked, in one tone, and never to suggest a client relationship or
