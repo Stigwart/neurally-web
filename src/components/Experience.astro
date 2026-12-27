@@ -1,10 +1,10 @@
 ---
 /**
- * Stuart's background in general terms: the kinds of work he has led and the
- * companies he worked for. No figures.
+ * Stuart's background in general terms: previous results, the kinds of work he
+ * has led and the companies he worked for. No figures.
  */
 import EmployerGallery from "./EmployerGallery.astro";
-import { experience } from "../data/career";
+import { experience, previousResults } from "../data/career";
 
 interface Props {
   /** The home page animates with data-rise; every other page with data-reveal. */
@@ -12,11 +12,40 @@ interface Props {
   class?: string;
 }
 const { motion = "reveal", class: className } = Astro.props;
+// Placeholder quotes show on Cloudflare preview builds (or with DRAFT_QUOTES=1),
+// never on the live site, which is built from main.
+const branch = process.env.CF_PAGES_BRANCH;
+const showDrafts = branch ? branch !== "main" : process.env.DRAFT_QUOTES === "1";
+const results = previousResults.map((r) => ({
+  ...r,
+  words: r.quote ?? (showDrafts ? r.draftQuote : undefined),
+}));
 const attr = motion === "rise" ? { "data-rise": "" } : { "data-reveal": "" };
 ---
 
 <div class={className}>
   <h3 class="text-title" {...attr}>
+    Previous results
+  </h3>
+  <ul class="tiles mt-6 md:grid-cols-3">
+    {results.map((item) => (
+      <li class="tile" {...attr}>
+        <h4 class="font-display text-xl">{item.title}</h4>
+        {item.words ? (
+          <figure class="mt-3">
+            <blockquote>“{item.words}”</blockquote>
+            <figcaption class="text-muted mt-3 text-sm">
+              {item.person}
+              {!item.quote && " (draft wording, not yet confirmed)"}
+            </figcaption>
+          </figure>
+        ) : (
+          <p class="text-muted mt-3">{item.body}</p>
+        )}
+      </li>
+    ))}
+  </ul>
+  <h3 class="text-title mt-14" {...attr}>
     The kinds of work Stuart has led
   </h3>
   <ul class="tiles mt-6 md:grid-cols-2">

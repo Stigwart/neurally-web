@@ -100,3 +100,41 @@ export const experience = [
     body: "Led product teams at consumer marketplaces through growth, a new jobs vertical and an Open Banking product.",
   },
 ];
+
+/**
+ * Previous results, shown on Home and About.
+ *
+ * - `body` is a summary in our words, so it never appears in quotation marks.
+ * - `draftQuote` is placeholder wording written for Stuart, not something the
+ *   person said. It shows on preview builds, labelled as a draft, and never on
+ *   the live site.
+ * - `quote` is for the person's exact words, once they have agreed to be named.
+ *   Fill it in and delete `draftQuote`: the quote then replaces the summary.
+ */
+export interface PreviousResult {
+  title: string;
+  body: string;
+  person?: string;
+  draftQuote?: string;
+  quote?: string;
+}
+
+export const previousResults: PreviousResult[] = [
+  {
+    title: "A product operating system for a major UK comparison site",
+    body: "Stuart built the product operating system: one place for roadmaps, commitments, dependencies and resourcing across the product organisation.",
+  },
+  {
+    title: "More from one day than from other training",
+    body: "Saj had been to training workshops with other companies, and said she got more from a day with Stuart than from any of them.",
+    person: "Saj",
+    draftQuote:
+      "I've been to training workshops with other companies, and I got more from one day with Stuart than from any of them.",
+  },
+  {
+    title: "Work at the level of a top engineer",
+    body: "Ryan, who works in technology, said that what they built with Stuart was at the same level as a top engineer's work.",
+    person: "Ryan",
+    draftQuote: "What we built with Stuart was at the same level as a top engineer's work.",
+  },
+];
