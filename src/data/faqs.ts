@@ -53,8 +53,8 @@ export const approachFaq: FaqItem[] = [
     a: "Where a product or workflow could fall into an EU AI Act risk category, it is flagged early, while the design can still change. Data use, retention and third-party processing under UK GDPR are covered in scoping. We are not a law firm, so formal legal advice stays with your counsel.",
   },
   {
-    q: "Do you sell software or resell AI tools?",
-    a: "We do not resell other companies' tools, and no tool vendor pays us. We make one product of our own, Oversight Book, an AI register and evidence file for small FCA-authorised firms. It is sold separately, and our advice never depends on you buying it. Training and implementation support are tied to the changes agreed with you. They are not off-the-shelf courses or standalone builds.",
+    q: "Do you resell AI tools or take commission?",
+    a: "No. We do not resell other companies' tools, and no tool vendor pays us. Training and implementation support are tied to the changes agreed with you. They are not off-the-shelf courses or standalone builds.",
   },
 ];
 
