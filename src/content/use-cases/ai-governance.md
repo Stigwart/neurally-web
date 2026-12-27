@@ -54,8 +54,8 @@ entry:
 evidence:
   heading: Where this comes from.
   items:
-    - figure: First
-      label: ChatGPT app for insurance, and the company's first consumer AI assistant, launched in an FCA and Consumer Duty environment
+    - title: Consumer AI under FCA rules
+      label: Led the launch of the company's first consumer AI assistant and the first ChatGPT app for insurance, in an FCA and Consumer Duty environment
       where: Compare the Market
 faq:
   - q: Do you provide an AI governance framework?
@@ -80,4 +80,4 @@ Governance has a reputation for slowing things down, mostly because it tends to 
 
 Asked at the start, the same questions are design inputs. Who is accountable when this decision is wrong? What does a person still check? Can the customer have it reviewed? Which data is used, and where does it go? Answering them early shapes a better workflow and removes the late surprise.
 
-Stuart learned this by launching consumer AI inside an FCA-regulated business, before Neurally existed. It is why governance is part of every Neurally engagement.
+Stuart learned this by launching consumer AI inside an FCA-regulated business. It is why governance is part of every Neurally engagement.

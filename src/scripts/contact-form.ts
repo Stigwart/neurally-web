@@ -1,4 +1,5 @@
 import { appendLink, clearOnInput, readConfig, setStatus, submit, validate } from "./forms";
+import { track } from "./track";
 
 const form = document.querySelector<HTMLFormElement>("#contact-form");
 const status = document.querySelector<HTMLElement>("#form-status");
@@ -25,6 +26,7 @@ if (form && status) {
       await submit(config, data);
       setStatus(status, "success", "Thanks, Stuart will reply personally within two working days.");
       form.reset();
+      track("contact-form-sent", "Contact form sent");
     } catch {
       setStatus(status, "error", "Something went wrong sending this.");
       appendLink(status, fallback, "Email us directly instead.");

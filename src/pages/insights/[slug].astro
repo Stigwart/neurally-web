@@ -5,9 +5,10 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Section from "../../components/Section.astro";
 import LinkCards from "../../components/LinkCards.astro";
 import Cta from "../../components/Cta.astro";
+import Faq from "../../components/Faq.astro";
 import { site } from "../../data/site";
-import { article, person } from "../../lib/schema";
-import { getInsights, formatDate, tagSlug, resolveRelated } from "../../lib/content";
+import { article, faqPage, person } from "../../lib/schema";
+import { getInsights, formatDate, readingMinutes, tagSlug, resolveRelated } from "../../lib/content";
 
 export async function getStaticPaths() {
   const posts = await getInsights();
@@ -18,8 +19,13 @@ const d = post.data;
 const { Content, headings } = await render(post);
 const sections = headings.filter((h) => h.depth === 2);
 const href = `/insights/${post.id}/`;
-const related = await resolveRelated(d.related);
-const others = (await getInsights()).filter((p) => p.id !== post.id).slice(0, 2);
+const related = await resolveRelated(d.related ?? []);
+const faq = d.faq ?? [];
+const minutes = readingMinutes(post);
+// Read next: pieces that share a tag come first, then the most recent.
+const everything = (await getInsights()).filter((p) => p.id !== post.id);
+const shared = (p: (typeof everything)[number]) => p.data.tags.filter((t) => d.tags.includes(t)).length;
+const others = [...everything].sort((a, b) => shared(b) - shared(a)).slice(0, 3);
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Insights", href: "/insights/" },
@@ -39,9 +45,12 @@ const crumbs = [
       description: d.description,
       href,
       published: d.published,
-      updated: d.updated,
+      updated: d.updated ?? undefined,
       image: `/og/insights/${post.id}.png`,
+      abstract: d.answer,
+      keywords: d.tags,
     }),
+    ...(faq.length ? [faqPage(faq)] : []),
   ]}
 >
   <article>
@@ -71,7 +80,12 @@ const crumbs = [
               </a>
             </span>
             <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time>
-            <span>{d.readingMinutes} min read</span>
+            {d.updated && d.updated.valueOf() !== d.published.valueOf() && (
+              <span>
+                Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time>
+              </span>
+            )}
+            <span>{minutes} min read</span>
           </p>
         </div>
       </div>
@@ -109,6 +123,12 @@ const crumbs = [
           </div>
         </aside>
         <div class="lg:col-span-8">
+          {d.answer && (
+            <div class="bg-surface mb-10 max-w-(--container-measure) rounded-2xl p-6 md:p-8" data-answer>
+              <p class="text-faint text-sm">The short answer</p>
+              <p class="mt-2 text-xl">{d.answer}</p>
+            </div>
+          )}
           <div class="prose prose-neurally">
             <Content />
           </div>
@@ -127,6 +147,19 @@ const crumbs = [
       </div>
     </section>
   </article>
+
+  {faq.length > 0 && (
+    <Section size="sm" labelledby="article-faq-heading">
+      <div class="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+        <h2 id="article-faq-heading" class="text-headline lg:col-span-4">
+          Questions people ask
+        </h2>
+        <div class="lg:col-span-8">
+          <Faq items={faq} group="article-faq" />
+        </div>
+      </div>
+    </Section>
+  )}
 
   <Section size="sm" labelledby="next-heading">
     <h2 id="next-heading" class="text-title">

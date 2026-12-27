@@ -39,25 +39,36 @@ navigation (Linear project, go-to-market plan, related repos).
    for it and CI must be green.
 3. Run `npm run verify` before opening a PR (types, lint, format, build, link
    check, HTML validation, Playwright and axe).
-4. Pages: Home, Approach, Services, About, Contact, Assessment, Privacy, 404,
-   plus landing pages by industry, team and use case, and an Insights section.
-   Landing pages and articles are Markdown files in `src/content/` and need no
-   code. Stuart has authorised adding more of these when a page can be made
+4. Pages: Home, Approach, Services (with an illustrative example Workshop
+   summary), About, Contact, Assessment, Privacy, 404, plus landing pages by
+   industry, team and use case, and an Insights section. Landing pages and
+   articles are Markdown files in `src/content/` and need no code. Stuart
+   edits articles through Pages CMS (`.pages.yml`; see the README). Keep
+   `.pages.yml` in step with the article schema in `src/content.config.ts`.
+   Stuart has authorised adding more of these when a page can be made
    substantive and distinct. Don't add thin or templated pages.
 5. Facts that appear in more than one place live in `src/data/` (fees and
    engagements, stages, career figures, FAQs). Change them there, never in a
    page. Engagement fees are exact.
-6. Never publish invented client results, testimonials, logos or case studies.
-   Career figures are Stuart's evidence from the Drive doc and must stay
-   labelled as pre-Neurally (the `CareerNote` component does this). Past
-   employers appear as text, never as a logo wall. Professional services is a
-   focus area, not claimed experience.
+6. Never publish invented client results, testimonials, client logos or case
+   studies. Stuart's past roles are described by the type of work only: **no
+   specific figures from past roles** (revenue, users, conversion, headcount
+   and so on), by his instruction of 26 December 2026. Describe past roles
+   accurately as his own roles ("At Fresha he led…"), but **do not add
+   caveats** such as "before Neurally" or "not Neurally client work": Stuart
+   removed them on 27 December 2026 and makes the point in conversation
+   instead. Stuart has authorised one scrolling gallery of past employers
+   (`EmployerGallery`), headed "Where Stuart has worked". Never present an
+   employer as a client. Professional services is a focus area, not
+   claimed experience.
 7. The founding-client discount (see Drive `proof-plan.md`) is private and
    network-only. Never add it to this site. The only discount that may appear
    is the Workshop credit.
 8. Integrations: the contact form and the assessment post to Web3Forms (public
    access key in `src/data/site.ts`), every page carries GoatCounter analytics
-   (`neurally.goatcounter.com`), and the discovery call links out to Calendly.
+   (`neurally.goatcounter.com`), which also counts booking clicks, email
+   clicks and form sends anonymously (`src/scripts/track.ts`), and the
+   discovery call links out to Calendly.
    If you add a third party, update `public/_headers` (CSP) and the privacy
    page.
 9. Styling uses the tokens in the `@theme` block of `src/styles/global.css`.
@@ -65,3 +76,7 @@ navigation (Linear project, go-to-market plan, related repos).
    `prefers-reduced-motion`.
 10. British English. Short, plain sentences. No hype, and nothing a regulated
     (FCA, Consumer Duty) audience would read as an overstated AI claim.
+11. Search and AI assistants: every article opens with a direct `answer`,
+    uses question headings and carries an `faq`. `/llms.txt` is generated
+    from site data (`src/pages/llms.txt.ts`). Off-site steps are in
+    `docs/search-presence-checklist.md`.

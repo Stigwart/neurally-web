@@ -3,11 +3,18 @@ title: Why AI pilots don't pay back
 seoTitle: Why AI pilots don't pay back, and what to change
 description: Most AI pilots work and still return nothing. The cause is rarely the technology. Three gaps explain it, and each has a practical fix.
 standfirst: The pilot worked. The demo was good. A year later nothing in the accounts has moved. The reason is usually found in the business around the pilot.
+answer: Most AI pilots work and still return nothing, because the business around them stays the same. Three gaps explain it. Nobody made an investment decision with a measure attached, the work around the pilot was never redesigned, and no one owns the result. Fix those before the pilot starts and it ends in a clear decision to proceed, adapt or stop.
 published: 2026-11-10
 tags: [From pilot to value, Investment decisions]
 stage: deliver
-readingMinutes: 6
 related: [use-cases/ai-transformation-rescue, teams/ceos-founders-boards]
+faq:
+  - q: Why do AI pilots fail to deliver a return?
+    a: Usually because of the business around the pilot. No investment decision was made with a measure attached, the workflow the pilot sits in was never redesigned, and nobody owns the business result once the pilot ends.
+  - q: How do you measure whether an AI pilot worked?
+    a: Agree the measure before it starts, tied to a business outcome such as revenue, cost, capacity or a customer result. Then judge the pilot against that measure and make one of three decisions, which are proceed, adapt or stop.
+  - q: What should we do with several pilots and no clear return?
+    a: Don't start another. Give each existing pilot a verdict against the outcome it was meant to produce. Some will proceed, some need the work around them redesigned and some should stop.
 ---
 
 Ask a leadership team how their AI pilots went and most will say they went well. The model did what it was asked to do. The people who tried it liked it.

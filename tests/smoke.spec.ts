@@ -70,6 +70,64 @@ test("sitemap and robots are published", async ({ request }) => {
   expect(sitemap).not.toContain(".html");
 });
 
+test("feed and the guide for AI assistants are published", async ({ request }) => {
+  const feed = await (await request.get("/rss.xml")).text();
+  expect(feed).toContain("<item>");
+  expect(feed).toContain("/insights/how-much-does-an-ai-consultant-cost/");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("GPTBot");
+  const llms = await request.get("/llms.txt");
+  expect(llms.headers()["content-type"]).toContain("text/plain");
+  const guide = await llms.text();
+  expect(guide).toContain("# Neurally");
+  expect(guide).toContain("AI Opportunity Workshop: £2,500");
+  expect(guide).toContain("https://www.neurally.co.uk/insights/shadow-ai/");
+});
+
+test("an article leads with the short answer and marks up its questions", async ({ page }) => {
+  await watch(page);
+  await page.goto("/insights/how-much-does-an-ai-consultant-cost/");
+  await expect(page.locator("[data-answer]")).toContainText("£2,500, £6,000 and £12,500");
+  const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+  const types = (graph["@graph"] as { "@type": string }[]).map((n) => n["@type"]);
+  expect(types).toContain("Article");
+  expect(types).toContain("FAQPage");
+});
+
+test("booking and email clicks are counted, by page", async ({ page }) => {
+  await page.route(/gc\.zgo\.at|goatcounter\.com/, (route) =>
+    route.fulfill({ status: 200, contentType: "text/javascript", body: "" }),
+  );
+  await page.addInitScript(() => {
+    const w = window as unknown as { counted: string[]; goatcounter: unknown };
+    w.counted = [];
+    w.goatcounter = { count: (o: { path: string }) => w.counted.push(o.path) };
+    // Stay on the page: the test is about the count, not the navigation.
+    document.addEventListener("click", (e) => {
+      if ((e.target as Element).closest?.('a[href*="calendly.com"], a[href^="mailto:"]')) e.preventDefault();
+    });
+  });
+  await page.goto("/services/");
+  await page.locator('main a[href*="calendly.com"]').first().click();
+  await page.locator('footer a[href^="mailto:"]').first().click();
+  expect(await page.evaluate(() => (window as unknown as { counted: string[] }).counted)).toEqual([
+    "book-call/services",
+    "email-click/services",
+  ]);
+});
+
+test("employer gallery names past employers and can be paused", async ({ page }) => {
+  await watch(page);
+  await page.goto("/about/");
+  const gallery = page.locator(".employers");
+  await expect(gallery).toContainText("Where Stuart has worked");
+  await expect(gallery.getByRole("listitem")).toHaveCount(8);
+  const track = gallery.locator(".employers-track").first();
+  await expect(track).toHaveCSS("animation-play-state", "running");
+  await gallery.getByLabel("Pause").check();
+  await expect(track).toHaveCSS("animation-play-state", "paused");
+});
+
 test("analytics tag is on the page", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('script[data-goatcounter="https://neurally.goatcounter.com/count"]')).toHaveCount(

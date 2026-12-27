@@ -3,11 +3,18 @@ title: Deciding what stays with people
 seoTitle: Human or AI? Deciding what work stays with people
 description: Every workflow has work that should stay with a person, work AI should assist and work AI can take on. A practical way to decide which is which.
 standfirst: Most organisations never decide which work stays with a person. The tools decide for them, one team at a time. Here is a way to make the choice on purpose.
+answer: For each piece of work there are four possible answers. It stays with a person, AI assists a person, AI does it within agreed limits, or it stops altogether. Decide by asking what the work is for, what happens when it goes wrong and who is accountable. Write the answer down, name an owner and review it as the tools change.
 published: 2026-11-03
 tags: [Operating model, Human judgement]
 stage: design
-readingMinutes: 7
 related: [use-cases/ai-operating-model, teams/operations-customer-service]
+faq:
+  - q: What work should stay with people when a business adopts AI?
+    a: Work where the judgement is the value, where a mistake is costly or hard to reverse, where a customer needs a person, or where someone must be accountable. The answer depends on the workflow, so decide it case by case and write it down.
+  - q: What is the difference between AI assisting and AI automating?
+    a: When AI assists, a person still does the work and signs it off, and AI makes them faster or better. When AI automates, it does the work within agreed limits and a person reviews exceptions or samples. Accountability stays with a named person in both cases.
+  - q: Who is accountable when AI is involved in a decision?
+    a: A named person. A good workflow design sets out who is accountable, what stays with a person, what is automated, and how a decision can be reviewed and reversed.
 ---
 
 When a business adopts AI, a decision gets made about every piece of work it touches: who or what does this now?

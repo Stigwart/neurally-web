@@ -54,20 +54,20 @@ entry:
 evidence:
   heading: Where this comes from.
   items:
-    - figure: $75,000
-      label: monthly revenue within six months from a machine-learning and AI subscription data product used by more than 2,000 businesses
+    - title: An AI data product, sold by subscription
+      label: Led a machine-learning and AI data product from idea to a paid subscription used by businesses on the platform
       where: Fresha
-    - figure: 50%
-      label: reduction in discovery-to-development time reported for an AI-redesigned product lifecycle
+    - title: A product lifecycle redesigned around AI
+      label: Rebuilt how a product organisation moves from discovery to development, with AI in the workflow
       where: Compare the Market
-    - figure: 97%
-      label: retention on a payroll product that reached 1,900 businesses and more than $52,000 in monthly revenue
+    - title: New product lines with P&L accountability
+      label: Led payments, banking and payroll products, including a new payroll product taken to market
       where: Fresha
 faq:
   - q: Do you help with AI product strategy or only internal use of AI?
     a: Both. For a software business they are linked. We work on what AI should do in the product and what it earns, and on how the product organisation itself should work now that AI is part of it.
   - q: Have you built AI products yourself?
-    a: Stuart has, in previous roles. At Fresha he led a machine-learning and AI subscription data product that reached more than 2,000 businesses and $75,000 in monthly revenue within six months. At Compare the Market he launched the company's first consumer AI assistant. Those are career results from before Neurally.
+    a: Stuart has, in previous roles. At Fresha he led a machine-learning and AI data product from idea to a paid subscription. At Compare the Market he launched the company's first consumer AI assistant.
   - q: Can you act as an interim or fractional product leader?
     a: Yes, through Transformation Leadership. It is for a fixed term, typically three to six months, and a fixed outcome. It is not open-ended cover.
   - q: Do you write code or supply engineers?

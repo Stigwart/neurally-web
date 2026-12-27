@@ -16,12 +16,7 @@ import {
   type Result,
 } from "../data/assessment";
 import { appendLink, clearOnInput, readConfig, setStatus, submit, validate } from "./forms";
-
-declare global {
-  interface Window {
-    goatcounter?: { count?: (opts: { path: string; title: string; event: boolean }) => void };
-  }
-}
+import { track } from "./track";
 
 const root = document.querySelector<HTMLElement>("#assessment");
 
@@ -235,11 +230,10 @@ if (root) {
     if (fromQuiz) {
       try {
         history.replaceState(null, "", `#r=${encode(a)}`);
-        window.goatcounter?.count?.({
-          path: `assessment-complete/${lvl.name.toLowerCase().replace(/\s+/g, "-")}`,
-          title: `Assessment: ${lvl.name}`,
-          event: true,
-        });
+        track(
+          `assessment-complete/${lvl.name.toLowerCase().replace(/\s+/g, "-")}`,
+          `Assessment: ${lvl.name}`,
+        );
       } catch {
         /* analytics and history are best-effort */
       }
@@ -325,8 +319,9 @@ if (root) {
       setStatus(
         statusEl,
         "success",
-        "Thanks, we’ve got your results and Stuart will reply personally within two working days.",
+        "Thanks, we’ve got your results. Stuart will reply personally within two working days with his read on them.",
       );
+      track("assessment-results-sent", "Assessment results sent");
       statusEl.focus();
     } catch {
       setStatus(statusEl, "error", "Something went wrong sending this.");

@@ -10,12 +10,21 @@ import Steps from "../components/Steps.astro";
 import Faq from "../components/Faq.astro";
 import Cta from "../components/Cta.astro";
 import Glow from "../components/Glow.astro";
+import Experience from "../components/Experience.astro";
+import LinkCards from "../components/LinkCards.astro";
 import { site } from "../data/site";
 import { homeFaq } from "../data/faqs";
 import { faqPage } from "../lib/schema";
 import { icons } from "../lib/icons";
 import { stages } from "../data/stages";
 import portrait from "../assets/stuart-davis.jpg";
+import { getInsights } from "../lib/content";
+
+const latest = (await getInsights()).slice(0, 3).map((post) => ({
+  href: `/insights/${post.id}/`,
+  name: post.data.title,
+  summary: post.data.standfirst,
+}));
 
 const problems: Parameters<typeof ProblemPicker>[0]["problems"] = [
   {
@@ -67,9 +76,9 @@ const problems: Parameters<typeof ProblemPicker>[0]["problems"] = [
 ---
 
 <Base
-  title="Neurally | AI & business transformation advisory"
+  title="Neurally | AI consultancy for UK leadership teams"
   rawTitle
-  description="Take AI from pilot to payback. We help UK leadership teams choose where AI pays, redesign the business around it and deliver measured results."
+  description="Neurally is a UK AI consultancy. We help leadership teams choose where AI pays, redesign the business around it and deliver measured results. Fixed fees."
   schema={[faqPage(homeFaq)]}
 >
   <!-- Hero -->
@@ -83,7 +92,7 @@ const problems: Parameters<typeof ProblemPicker>[0]["problems"] = [
     </div>
     <div class="container-page pt-section-sm flex pb-40 min-h-[calc(100svh-4rem)] flex-col items-center justify-center text-center">
       <p class="fade-up bg-paper-200 text-muted rounded-full px-4 py-1.5 text-sm">
-        For leadership teams of 50 to 1,000-person businesses
+        UK AI consultancy for 50 to 1,000-person businesses
       </p>
       <h1 id="hero-heading" class="text-hero mt-8 font-semibold">
         <span class="line-rise" style="--i:1">
@@ -226,6 +235,8 @@ const problems: Parameters<typeof ProblemPicker>[0]["problems"] = [
       </div>
     </div>
 
+    <Experience motion="rise" class="mt-14" />
+
     <!-- Governance, in brief -->
     <div
       class="bg-surface relative mt-14 flex flex-col gap-6 rounded-2xl p-6 md:p-8 lg:flex-row lg:items-center"
@@ -266,6 +277,23 @@ const problems: Parameters<typeof ProblemPicker>[0]["problems"] = [
       <Button href="/assessment/" variant="secondary" size="lg" class="mt-8">
         Take the assessment
       </Button>
+    </div>
+  </Section>
+
+  <!-- Insights -->
+  <Section class="pt-0!" labelledby="insights-heading">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-rise>
+      <Beat
+        id="insights-heading"
+        first="Insights"
+        second="Plain answers to the questions leadership teams ask about AI."
+      />
+      <Button href="/insights/" variant="text">
+        All insights
+      </Button>
+    </div>
+    <div class="mt-10" data-rise>
+      <LinkCards items={latest} />
     </div>
   </Section>
 

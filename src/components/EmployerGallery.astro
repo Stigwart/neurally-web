@@ -1,0 +1,116 @@
+---
+/**
+ * A slow scrolling row of the companies Stuart has worked for.
+ * A logo file in src/assets/logos/ named after the employer's slug is used
+ * when present; otherwise the name is set in type.
+ *
+ * It needs no script. The row pauses on hover, on keyboard focus and with the
+ * Pause switch, and is a static wrapped list when motion is reduced.
+ */
+import type { ImageMetadata } from "astro";
+import { employers } from "../data/career";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/logos/*.{svg,png,webp}", {
+  eager: true,
+});
+const logos = new Map(
+  Object.entries(files).map(([path, mod]) => [
+    path
+      .split("/")
+      .pop()!
+      .replace(/\.[^.]+$/, ""),
+    mod.default,
+  ]),
+);
+const items = employers.map((e) => ({ ...e, logo: logos.get(e.slug) }));
+---
+
+<div class:list={["employers", className]}>
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+    <p class="text-muted text-sm">Where Stuart has worked</p>
+    <label class="employers-pause text-muted text-sm">
+      <input type="checkbox" class="accent-fg size-4" />
+      Pause
+    </label>
+  </div>
+  <div class="employers-view mt-5">
+    {[false, true].map((copy) => (
+      <ul class="employers-track" aria-hidden={copy ? "true" : undefined} data-copy={copy ? "" : undefined}>
+        {items.map((item) => (
+          <li class="shrink-0">
+            {item.logo ? (
+              <img
+                src={item.logo.src}
+                alt={copy ? "" : item.name}
+                width={item.logo.width}
+                height={item.logo.height}
+                loading="lazy"
+                decoding="async"
+                class="h-7 w-auto opacity-70 grayscale"
+              />
+            ) : (
+              <span class="font-display text-title text-muted font-semibold whitespace-nowrap">
+                {item.name}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .employers-view {
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+  .employers-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 3.5rem;
+    min-width: 100%;
+    padding-right: 3.5rem;
+    animation: employers-scroll 48s linear infinite;
+  }
+  .employers-pause {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .employers:hover .employers-track,
+  .employers:focus-within .employers-track,
+  .employers:has(input:checked) .employers-track {
+    animation-play-state: paused;
+  }
+  @keyframes employers-scroll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .employers-view {
+      mask-image: none;
+    }
+    .employers-track {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+      row-gap: 1rem;
+      padding-right: 0;
+      animation: none;
+    }
+    .employers-track[data-copy],
+    .employers-pause {
+      display: none;
+    }
+  }
+</style>

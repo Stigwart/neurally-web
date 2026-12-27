@@ -1,0 +1,291 @@
+---
+/**
+ * An illustrative AI Opportunity Workshop summary. The company is invented.
+ * Nothing here is a client result, and there are no figures: the point is to
+ * show the shape and standard of what a leadership team is left with.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import Beat from "../../components/Beat.astro";
+import Button from "../../components/Button.astro";
+import Cta from "../../components/Cta.astro";
+import { site } from "../../data/site";
+import { engagement } from "../../data/engagements";
+
+const workshop = engagement("workshop");
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services/" },
+  { name: "Example Workshop summary", href: "/services/example-workshop-summary/" },
+];
+
+const context = [
+  { term: "The business", detail: "A specialist commercial insurance broker with about 300 people" },
+  { term: "In the room", detail: "The chief executive and the leaders of operations, sales, finance and IT" },
+  {
+    term: "Why now",
+    detail: "Several teams had started using AI tools on their own, and the board had asked for a plan",
+  },
+  { term: "Length", detail: `${workshop.length}, with this summary sent within three working days` },
+];
+
+const agreed = [
+  "Renewals are the place to start. The work is high in volume, repeated every year and measured already.",
+  "No more AI tools will be bought until the three priorities below have owners and measures.",
+  "Staff may keep using approved tools. Client data does not go into personal accounts, from today.",
+];
+
+const priorities = [
+  {
+    title: "Renewal preparation",
+    why: "Account handlers spend much of each renewal gathering information that already exists in three systems.",
+    value:
+      "Released capacity, used to speak to more clients before renewal. Possible revenue from better retention.",
+    confidence: "Assumed",
+    basis: "Handlers' own estimates. No timing data yet.",
+    owner: "Operations director",
+    next: "Time a sample of renewals over two weeks to set a baseline.",
+  },
+  {
+    title: "First response to new enquiries",
+    why: "Enquiries wait in a shared inbox, and the first reply depends on who is free.",
+    value:
+      "Customer outcome first: a faster, more consistent first reply. Possible revenue from enquiries that are currently lost.",
+    confidence: "Measured",
+    basis: "Response times come from the enquiry system.",
+    owner: "Sales director",
+    next: "Agree what a good first reply contains, and which enquiries must go straight to a person.",
+  },
+  {
+    title: "Where AI is already in use",
+    why: "Nobody could say which tools are in use, what data goes into them or what they cost in total.",
+    value: "Risk reduced, and spending that can be seen. This is a control, so no return is claimed for it.",
+    confidence: "Measured",
+    basis: "Expense claims and a show of hands in the room.",
+    owner: "Chief executive",
+    next: "Run a no-blame survey of tools in use, then agree an approved list and a named owner.",
+  },
+];
+
+const parked = [
+  {
+    title: "A client-facing chatbot",
+    reason:
+      "The risk of wrong advice reaching a client is high, and the internal work should be fixed first.",
+  },
+  {
+    title: "Automated claims handling",
+    reason: "Too few cases to justify the change, and each one depends on judgement.",
+  },
+  {
+    title: "Replacing the broking platform",
+    reason: "A separate decision with its own business case. AI doesn't change the answer yet.",
+  },
+];
+
+const unknowns = [
+  "How long a renewal really takes, end to end and hands-on.",
+  "Whether the insurer contracts allow client data to be processed by a third-party AI tool.",
+  "How much is being spent on AI tools across the business today.",
+  "What the released capacity would be used for, and who would make sure it was.",
+];
+---
+
+<Base
+  title="Example AI Opportunity Workshop summary"
+  description="An illustrative written summary from a one-day AI Opportunity Workshop: what was agreed, three priorities with owners, what was parked, and the recommendation."
+  crumbs={crumbs}
+>
+  <PageHero
+    crumbs={crumbs}
+    first="Example Workshop summary"
+    lede="Every AI Opportunity Workshop ends with a written summary, sent within three working days. This is what one looks like."
+  >
+    <Button href={site.calendly} external size="lg" data-cta="calendly">
+      Book a free discovery call
+    </Button>
+    <Button href="/services/#workshop" variant="text">
+      What the Workshop includes
+    </Button>
+  </PageHero>
+
+  <Section tone="paper" size="sm" labelledby="illustrative-heading">
+    <div class="bg-surface max-w-4xl rounded-2xl p-6 md:p-8" data-reveal>
+      <h2 id="illustrative-heading" class="text-title">
+        This example is illustrative
+      </h2>
+      <p class="mt-3">
+        The company is invented. It is not a Neurally client, and nothing below is a client result. It shows
+        the structure and the standard of a real summary. A real one is written from your own evidence and is
+        yours to keep.
+      </p>
+    </div>
+
+    <dl class="tiles mt-3 max-w-4xl sm:grid-cols-2" data-reveal>
+      {context.map((c) => (
+        <div class="tile">
+          <dt class="text-faint text-sm">{c.term}</dt>
+          <dd class="mt-1">{c.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section glow={{ side: "right", colours: ["decide", "lilac"] }} labelledby="agreed-heading">
+    <div class="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <Beat
+          id="agreed-heading"
+          first="1. What the team agreed"
+          second="The shared view the day is for. Written as decisions, in the team's own words."
+        />
+      </div>
+      <ul class="rows lg:col-span-7">
+        {agreed.map((a, i) => (
+          <li class="row text-lg" data-reveal style={`--i:${i}`}>
+            {a}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section
+    glow={{ side: "left", colours: ["design", "decide"] }}
+    tone="paper"
+    labelledby="priorities-heading"
+  >
+    <div data-reveal>
+      <Beat
+        id="priorities-heading"
+        first="2. The top three priorities"
+        second="Each has a reason, a kind of value, a named owner and a first step. Evidence and assumption are kept apart."
+      />
+    </div>
+    <ol class="tiles mt-12">
+      {priorities.map((p, i) => (
+        <li class="tile grid gap-x-10 gap-y-6 lg:grid-cols-12" data-reveal>
+          <div class="lg:col-span-5">
+            <p class="text-faint text-sm">Priority {i + 1}</p>
+            <h3 class="text-title mt-1">{p.title}</h3>
+            <p class="text-muted mt-3">{p.why}</p>
+          </div>
+          <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-7">
+            <div class="sm:col-span-2">
+              <dt class="text-faint text-sm">Kind of value</dt>
+              <dd class="mt-1">{p.value}</dd>
+            </div>
+            <div>
+              <dt class="text-faint text-sm">Confidence</dt>
+              <dd class="mt-1">
+                <strong class="font-medium">{p.confidence}.</strong> {p.basis}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-faint text-sm">Owner</dt>
+              <dd class="mt-1">{p.owner}</dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="text-faint text-sm">Next step</dt>
+              <dd class="mt-1">{p.next}</dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+    <p class="text-muted max-w-measure mt-6 text-sm" data-reveal>
+      Confidence has three levels. <strong class="font-medium">Measured</strong> comes from the company's own
+      data. <strong class="font-medium">Tested</strong> has been shown in a pilot.{" "}
+      <strong class="font-medium">Assumed</strong> comes from somewhere else and still has to be checked.
+    </p>
+  </Section>
+
+  <Section glow={{ side: "right", colours: ["embed", "lilac"] }} labelledby="parked-heading">
+    <div class="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+      <div>
+        <div data-reveal>
+          <Beat id="parked-heading" as="h2" size="title" first="3. What was parked, and why" />
+        </div>
+        <ul class="rows mt-6">
+          {parked.map((p, i) => (
+            <li class="row" data-reveal style={`--i:${i}`}>
+              <h3 class="font-display text-xl">{p.title}</h3>
+              <p class="text-muted mt-2">{p.reason}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div data-reveal>
+          <Beat as="h2" size="title" first="4. What we don't know yet" />
+        </div>
+        <ul class="rows mt-6">
+          {unknowns.map((u, i) => (
+            <li class="row" data-reveal style={`--i:${i}`}>
+              {u}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section glow={{ side: "left", colours: ["deliver", "decide"] }} tone="paper" labelledby="rec-heading">
+    <div class="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <Beat
+          id="rec-heading"
+          first="5. Our recommendation"
+          second="Every summary ends with a plain view on whether more work is worthwhile."
+        />
+      </div>
+      <div class="lg:col-span-7" data-reveal style="--i:1">
+        <p class="text-lg">
+          Carry out the three next steps with your own people over the next four weeks. None of them needs us.
+        </p>
+        <p class="text-muted mt-4 text-lg">
+          If the renewal baseline confirms what the handlers described, a one-week Diagnostic on renewals is
+          worthwhile. It would test the value case, redesign the workflow on paper and define a pilot with
+          measures agreed in advance.
+        </p>
+        <p class="text-muted mt-4 text-lg">
+          If the baseline shows the time is smaller than people believe, stop there. The inventory of tools in
+          use is worth finishing either way.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section labelledby="yours-heading">
+    <div class="bg-surface rounded-2xl p-7 md:p-12" data-reveal>
+      <Beat
+        id="yours-heading"
+        first="What yours would contain"
+        second="The same five parts, written from your evidence and your leadership team's decisions."
+      />
+      <ul class="text-muted mt-6 grid max-w-4xl gap-x-10 gap-y-2 text-lg md:grid-cols-2">
+        {workshop.outputs.map((o) => (
+          <li class="flex gap-3">
+            <span class="bg-fg mt-3 size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+            {o}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 max-w-3xl">
+        The Workshop is {workshop.length} for {workshop.fee}. {workshop.feeNote}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <Button href="/services/#workshop" variant="secondary" size="lg">
+          See the Workshop and its fee
+        </Button>
+        <Button href="/insights/how-to-build-an-ai-business-case/" variant="text">
+          How to build an AI business case
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <Cta />
+</Base>

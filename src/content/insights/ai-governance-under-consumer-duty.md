@@ -3,11 +3,18 @@ title: AI governance under Consumer Duty
 seoTitle: AI governance under the FCA Consumer Duty
 description: The FCA has no separate rulebook for AI. Consumer Duty already applies. What that means for how regulated firms design, test and govern AI in practice.
 standfirst: There is no separate FCA rulebook for AI, and firms waiting for one are waiting for the wrong thing. The Consumer Duty already asks the questions that matter.
+answer: The FCA has no separate rulebook for AI. Its approach is outcomes-focused and largely technology-neutral, so the Consumer Duty already applies wherever AI affects retail customers. In practice that means designing for the four outcomes from the start, naming who is accountable, and keeping evidence that customers are getting good outcomes. This is a practitioner's view, not regulatory advice.
 published: 2026-10-27
 tags: [Governance, Financial services]
 stage: decide
-readingMinutes: 7
 related: [use-cases/ai-governance, industries/financial-services-insurance]
+faq:
+  - q: Does the FCA Consumer Duty apply to AI?
+    a: Yes, where AI affects retail customers of an FCA-regulated firm. The Duty is about the outcomes customers get, whether or not AI is involved. Confirm your own position with your compliance team and advisers.
+  - q: Is there an FCA rulebook for AI?
+    a: No. The FCA has said its approach is outcomes-focused and largely technology-neutral and that it will rely on existing frameworks, which include the Consumer Duty and the Senior Managers regime.
+  - q: When should governance be considered in an AI project?
+    a: At the start, while the design can still change. Testing a finished product against the rules is slower and more expensive than designing for them.
 ---
 
 _This article is a practitioner's view of how to design for the Consumer Duty. It is not legal or regulatory advice. Check your own position with your compliance team and advisers._
@@ -70,7 +77,7 @@ Before I started Neurally I led the launch of Compare the Market's first consume
 
 The lesson I took from it is about timing. When compliance and risk colleagues are in the room while the product is being shaped, their questions improve it. When they see it for the first time at the end, the same questions feel like obstacles, and everyone loses weeks.
 
-That is career experience, not a Neurally client result. But it is why I treat governance as part of the design work in every engagement, and why the [AI Transformation Deep Dive](/services/#deep-dive) includes a governance and risk view next to the plan a board is asked to approve.
+It is why I treat governance as part of the design work in every engagement, and why the [AI Transformation Deep Dive](/services/#deep-dive) includes a governance and risk view next to the plan a board is asked to approve.
 
 ## Other rules still apply
 

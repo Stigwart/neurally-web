@@ -158,10 +158,14 @@ Three things make it Neurally's own:
    action. It appears in the hero, the problem answer, the first engagement
    card and the close. Links to other pages are text links.
 
-It still rejects robot imagery, neon, logo walls, and metric tiles built on
-client results. Neurally has none of those results yet and the design does not
-pretend otherwise. Proof is carried by published fees, clear scope and
-labelled career evidence.
+It still rejects robot imagery, neon, client logo walls, and metric tiles
+built on client results. Neurally has none of those results yet and the design
+does not pretend otherwise. Proof is carried by published fees, clear scope, an
+illustrative example of a deliverable, and career experience: four
+tiles describing the kinds of work Stuart has led, and one slow scrolling row
+of past employers (`EmployerGallery`), headed "Where Stuart has worked".
+The row pauses on hover, on focus and with its Pause switch, and is a static
+list when motion is reduced. No figures from past roles appear anywhere.
 
 **Home and inner pages.** The homepage is the fullest expression: a centred
 hero, the problem picker, the stage row and the stepped engagement cards.
@@ -307,7 +311,6 @@ copy is held to a 42rem measure.
 | `Compare`         | "Without / With" rows                                                                                                                                                                       |
 | `Faq`             | Accordion. One answer open at a time; also emits FAQ structured data via the page                                                                                                           |
 | `LinkCards`       | White rows linking to other pages                                                                                                                                                           |
-| `CareerNote`      | The caveat that must accompany every career figure                                                                                                                                          |
 | `Glow`            | A soft glow of two or three colours, at a section edge or behind a component                                                                                                                |
 | `Cta`             | The closing call to action                                                                                                                                                                  |
 | `Field`           | Labelled input or textarea with an inline error                                                                                                                                             |
@@ -361,7 +364,8 @@ palette. Form carets take the accent.
   Don't use a filled or outlined button for a link to another page.
 - Do use a stage colour for its stage. Don't use it because a section looks
   plain.
-- Do label career figures with the employer and "before Neurally". Don't
-  present them as tiles of client results.
+- Do describe past roles by the type of work and name the employer. Don't
+  use figures from them, add "before Neurally" caveats, or present an
+  employer as a client.
 - Do write new sections with existing components and tokens. Don't add
   arbitrary colour, size or spacing values where a token exists.
