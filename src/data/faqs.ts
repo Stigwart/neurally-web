@@ -19,7 +19,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Do you stay through to delivery?",
-    a: "Yes. We can work with you from the first decision until the change is live and your team runs it. We lead the agreed transformation work and support implementation hands-on: specifying pilots, choosing and briefing build partners, and working alongside your teams on the first releases. Your teams or specialist partners write the software. We do not sell software or resell tools, so our advice on what to build has nothing to sell.",
+    a: "Yes. We can work with you from the first decision until the change is live and your team runs it. We lead the agreed transformation work and support implementation hands-on: specifying pilots, choosing and briefing build partners, and working alongside your teams on the first releases. Your teams or specialist partners write the software. We do not resell other companies' tools or take commission, so our advice on what to build does not favour a supplier.",
   },
   {
     q: "How is this different from a large consultancy?",
@@ -54,7 +54,7 @@ export const approachFaq: FaqItem[] = [
   },
   {
     q: "Do you sell software or resell AI tools?",
-    a: "No. Training and implementation support are tied to the changes agreed with you. They are not off-the-shelf courses or standalone builds, and no tool vendor pays us.",
+    a: "We do not resell other companies' tools, and no tool vendor pays us. We make one product of our own, Oversight Book, an AI register and evidence file for small FCA-authorised firms. It is sold separately, and our advice never depends on you buying it. Training and implementation support are tied to the changes agreed with you. They are not off-the-shelf courses or standalone builds.",
   },
 ];
 

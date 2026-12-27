@@ -29,7 +29,7 @@ Business documentation is the source of truth and lives in Google Drive (`ventur
 - Core pages: Home, Approach, Services, About, Contact, Assessment, Privacy, 404.
 - Landing pages by industry, team and use case, and an Insights section with articles. These are Markdown files validated by a schema. Stuart has authorised adding more where a page is substantive and distinct.
 - Engagement ladder: free discovery call; AI Opportunity Workshop (1 day, £2,500, credited against a Diagnostic or Deep Dive booked within 60 days); AI Advantage Diagnostic (1 week, £6,000); AI Transformation Deep Dive (2 weeks, £12,500). Operating-model design is a fixed fee once scoped. Implementation support, transformation leadership, AI training and advisory are quoted after scoping.
-- Neurally never sells software or resells tools; client teams or chosen partners do the build.
+- Neurally never resells other companies' tools or takes commission; client teams or chosen partners do the build. It makes one product of its own, Oversight Book (an AI register for small FCA-authorised firms), sold separately; name it wherever independence is claimed.
 - British English (en-GB).
 - Claims must hold up with regulated-sector audiences (FCA, Consumer Duty). Do not overstate AI outcomes. Every factual claim has a row in `docs/claims-ledger.md`.
 - The founding-client discount is private and network-only; never put it on the site.
