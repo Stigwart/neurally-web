@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI rollout: is it worth the money?</title>
+<link rel="icon" href="data:,">
+<!--
+Starting values worked by hand:
+Hours saved       120 x 60% x 5 x 44           = 15,840
+Value on paper    15,840 x £38                 = £601,920
+Value you count   £601,920 x 30%               = £180,576
+Running cost      120 x £25 x 12 + £40,000     = £76,000
+First-year result £180,576 - £76,000 - £60,000 = £44,576
+Payback           £60,000 / (£104,576 / 12)    = 6.9 months
+Break-even share  £136,000 / £601,920          = 22.6%
+Total, month 36   3 x £104,576 - £60,000       = £253,728
+-->
+<style>
+:root{
+  --ink:#16202e; --muted:#4b5767; --line:#d3dae2; --panel:#eef2f6; --edge:#748193;
+  --value:#1d4f91; --cost:#a8431a; --cost-dark:#74290c; --cost-light:#d98a5f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1rem/1.45 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,fieldset,legend{margin:0;padding:0;border:0}
+button,input{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.page{display:grid;grid-template-columns:minmax(0,1fr)}
+.result,.charts,.notes,.top{padding-inline:20px}
+.top{padding-top:20px}
+.top h1{font-size:1.0625rem;font-weight:600}
+
+/* Result */
+.result{padding-block:20px 28px}
+.figures{display:grid;gap:24px}
+.main{container-type:inline-size;min-width:0}
+.label{font-size:1rem;font-weight:600;color:var(--muted)}
+.big{font-size:3.5rem;font-size:min(6.5rem,calc(100cqi / (var(--n,7) * .6)));font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:4px 0 8px;white-space:nowrap}
+.big.neg{color:var(--cost)}
+.verdict{font-size:1.25rem;font-weight:600;line-height:1.3}
+.sum{color:var(--muted);margin-top:4px}
+.side{display:grid;gap:18px;align-content:start}
+.stat{border-top:1px solid var(--line);padding-top:12px}
+.stat .num{font-size:1.875rem;font-weight:700;line-height:1.15;letter-spacing:-.015em;margin:2px 0 4px}
+.stat .num.neg{color:var(--cost)}
+.stat .sub{color:var(--muted);font-size:.9375rem}
+.explain{margin-top:24px;padding-top:18px;border-top:3px solid var(--ink);font-size:1.1875rem;line-height:1.5;max-width:62ch;text-wrap:pretty}
+
+/* Inputs */
+.inputs{background:var(--panel);padding:20px 20px 28px}
+.mini{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;margin:-20px -20px 18px;padding:10px 20px;background:var(--ink);color:#fff;font-size:.9375rem}
+.mini b{white-space:nowrap}
+.bar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar-head h2{font-size:1.0625rem;font-weight:700}
+.reset{background:none;border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
+.reset:hover{text-decoration-thickness:2px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--edge);border-radius:6px;background:#fff}
+.scen button{background:none;border:0;border-left:1px solid var(--edge);min-height:44px;padding:6px 4px;font-weight:600;font-size:.9375rem;cursor:pointer}
+.scen button:first-child{border-left:0;border-radius:5px 0 0 5px}
+.scen button:last-child{border-radius:0 5px 5px 0}
+.scen button:hover{background:#e0e7ef}
+.scen button[aria-pressed=true]{background:var(--ink);color:#fff}
+.scen-note{font-size:.875rem;color:var(--muted);margin:8px 0 4px;min-height:2.6em}
+fieldset{min-width:0}
+legend{font-size:.875rem;font-weight:700;padding-top:12px;color:var(--muted)}
+.field{padding:8px 0 2px}
+.field-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.field label{font-size:.9375rem;line-height:1.25}
+.box{flex:none;display:flex;align-items:center;width:7.75rem;height:36px;background:#fff;border:1px solid var(--edge);border-radius:5px;padding:0 9px}
+.box:focus-within{outline:3px solid var(--ink);outline-offset:1px}
+.box span{color:var(--muted)}
+.box input{flex:1;min-width:0;width:100%;height:100%;border:0;background:none;text-align:right;font-weight:600;padding:0;outline:0;scroll-margin-top:110px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;background:none;cursor:pointer;touch-action:pan-y;border-radius:6px;scroll-margin-top:110px;
+  --fill:linear-gradient(to right,var(--value) calc(11px + var(--p,0) * (100% - 22px)),#8391a2 0)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--fill)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--fill)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--value);border:3px solid #fff;box-shadow:0 0 0 1px var(--value)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--value);border:3px solid #fff;box-shadow:0 0 0 1px var(--value)}
+.hint{font-size:.875rem;color:var(--cost-dark);font-weight:600}
+.hint:empty{display:none}
+
+/* Charts */
+.charts{display:grid;gap:36px;padding-block:28px}
+.chart{min-width:0}
+.chart h2{font-size:1.25rem;font-weight:700;line-height:1.3}
+.chart>p{color:var(--muted);margin-top:2px}
+.row{margin-top:16px}
+.row-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px}
+.row-head b{font-weight:600}
+.row-head small{font-size:.9375rem;color:var(--muted);margin-left:6px}
+.row-head strong{font-size:1.125rem;white-space:nowrap}
+.track{display:flex;height:42px;border-left:2px solid var(--ink);forced-color-adjust:none}
+.track>i{display:block;flex:none;height:100%;width:0;font-style:normal;overflow:hidden}
+.paper{border:1.5px solid var(--value);border-left:0;background:repeating-linear-gradient(-45deg,rgba(29,79,145,.6) 0 1.5px,#fff 1.5px 7px)}
+.counted{background:var(--value)}
+.gap{border:1.5px dashed var(--edge);border-left:0;display:flex!important;align-items:center;justify-content:center;font-weight:600;white-space:nowrap}
+.flat{border-width:0!important}
+.c1{background:var(--cost-dark)}.c2{background:var(--cost)}.c3{background:var(--cost-light)}
+.c2,.c3{box-shadow:inset 2px 0 #fff}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:.9375rem}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;box-shadow:none;forced-color-adjust:none}
+#plot{margin-top:12px}
+#plot svg{display:block;width:100%;forced-color-adjust:none;background:#fff}
+#plot text{font-size:13px;fill:var(--muted)}
+#plot .mark{font-size:15px;font-weight:700;fill:var(--ink)}
+#plot .mark.bad{fill:var(--cost)}
+details{margin-top:10px}
+summary{cursor:pointer;padding:8px 0;width:max-content;max-width:100%;text-decoration:underline;text-underline-offset:3px}
+.scroll{max-height:260px;overflow:auto;border:1px solid var(--line);max-width:420px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 14px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--panel);font-weight:600}
+
+.notes{padding-block:24px 40px;font-size:.9375rem}
+.notes>div{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:20px}
+.notes h2{font-size:1rem;margin-bottom:6px}
+.notes ul{padding-left:1.1em}
+.notes li{margin-bottom:5px;max-width:60ch}
+
+@media (min-width:640px){
+  .figures{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px}
+  .stat:first-child{border-top:0;padding-top:0}
+  .notes>div{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media (min-width:1000px){
+  .page{grid-template-columns:minmax(0,1fr) 384px;grid-template-rows:auto auto auto 1fr;grid-template-areas:"top inputs" "result inputs" "charts inputs" "notes inputs";min-height:100vh}
+  .top{grid-area:top}.result{grid-area:result}.charts{grid-area:charts}.notes{grid-area:notes}
+  .inputs{grid-area:inputs;padding:20px 28px 28px}
+  .result,.charts,.notes,.top{padding-inline:clamp(28px,3.5vw,64px)}
+  .mini{display:none}
+  .charts{padding-top:8px}
+}
+@media (min-width:1000px) and (min-height:900px){
+  .pin{position:sticky;top:20px}
+}
+@media (min-width:1560px){
+  .page{grid-template-columns:minmax(0,1fr) 430px}
+  .charts{grid-template-columns:1fr 1fr;gap:56px}
+  .explain{font-size:1.375rem}
+}
+@media (prefers-reduced-motion:no-preference){.track>i{transition:width .18s ease-out}}
+@media (forced-colors:active){
+  input[type=range]{-webkit-appearance:auto;appearance:auto}
+  .scen button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}
+}
+@media print{.mini,.reset,details{display:none}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">This calculator needs JavaScript turned on to work out the figures.</p></noscript>
+<main class="page">
+  <header class="top"><h1>AI rollout: is it worth the money?</h1></header>
+
+  <section class="result" aria-label="Result">
+    <div class="figures">
+      <div class="main">
+        <h2 class="label">First-year result</h2>
+        <p class="big" id="first">£44,576</p>
+        <p class="verdict" id="verdict">Pays for itself in the first year</p>
+        <p class="sum" id="sum"></p>
+      </div>
+      <div class="side">
+        <div class="stat">
+          <h2 class="label">Payback</h2>
+          <p class="num" id="payback">6.9 months</p>
+          <p class="sub" id="paybackSub"></p>
+        </div>
+        <div class="stat">
+          <h2 class="label">Break-even share of saved time</h2>
+          <p class="num" id="even">22.6%</p>
+          <p class="sub" id="evenSub"></p>
+        </div>
+      </div>
+    </div>
+    <p class="explain" id="explain"></p>
+  </section>
+
+  <section class="inputs" aria-label="Inputs">
+    <div class="mini" aria-hidden="true"><span>First year <b id="miniFirst"></b></span><span>Payback <b id="miniPay"></b></span></div>
+    <div class="pin">
+      <div class="bar-head"><h2 id="scenTitle">Choose a scenario</h2><button type="button" class="reset" id="reset">Reset<span class="sr"> all inputs to the starting values</span></button></div>
+      <div class="scen" role="group" aria-labelledby="scenTitle">
+        <button type="button" data-s="cautious" aria-pressed="false">Cautious</button>
+        <button type="button" data-s="expected" aria-pressed="true">Expected</button>
+        <button type="button" data-s="ambitious" aria-pressed="false">Ambitious</button>
+      </div>
+      <p class="scen-note" id="scenNote"></p>
+      <form id="form" autocomplete="off" novalidate></form>
+    </div>
+  </section>
+
+  <section class="charts" aria-label="Charts">
+    <div class="chart">
+      <h2>Value on paper against value you can count</h2>
+      <p id="gapText"></p>
+      <div class="row">
+        <div class="row-head"><span><b>Value on paper</b> <small id="dPaper"></small></span><strong id="vPaper"></strong></div>
+        <div class="track" aria-hidden="true"><i class="paper" id="bPaper"></i></div>
+      </div>
+      <div class="row">
+        <div class="row-head"><span><b>Value you can count</b> <small id="dCount"></small></span><strong id="vCount"></strong></div>
+        <div class="track" id="countTrack" aria-hidden="true"><i class="counted" id="bCount"></i><i class="gap" id="bGap"></i></div>
+      </div>
+      <div class="row">
+        <div class="row-head"><span><b>First-year costs</b> <small id="dCost"></small></span><strong id="vCost"></strong></div>
+        <div class="track" aria-hidden="true"><i class="c1" id="bLic"></i><i class="c2" id="bTrain"></i><i class="c3" id="bSetup"></i></div>
+        <ul class="key">
+          <li><i class="c1"></i>Licences <span id="kLic"></span></li>
+          <li><i class="c2"></i>Training and redesign <span id="kTrain"></span></li>
+          <li><i class="c3"></i>Setup <span id="kSetup"></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart">
+      <h2>Running total over 36 months</h2>
+      <p id="totalText"></p>
+      <div id="plot"></div>
+      <details>
+        <summary>See the monthly figures</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Monthly running total">
+          <table><thead><tr><th scope="col">Month</th><th scope="col">Running total</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="Assumptions and limits">
+    <div>
+      <div>
+        <h2>What this assumes</h2>
+        <ul>
+          <li>Setup is paid at the start. Value and running costs then arrive evenly each month, with no slow build-up.</li>
+          <li>Licences are paid for everyone given the tools, whether they use them or not.</li>
+          <li>All the figures stay the same for three years.</li>
+          <li>To name the input that matters most, the page moves each one in turn and compares the effect on the first-year result. It moves the two shares by 10 points, hours by 1, weeks by 2, and hourly and licence costs by £5. People, training and setup move by 10%, or by at least 10 people or £10,000.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What it leaves out</h2>
+        <ul>
+          <li>Saved time isn’t cash. It only counts if it cuts spending or produces work you value, and that share is a judgement.</li>
+          <li>Gains in quality, speed or sales, and the cost of mistakes.</li>
+          <li>Tax, inflation, price rises and the value of money over time.</li>
+          <li>Legal, security and staff time costs, unless you include them in the training or setup figures.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="sr" role="status" id="status"></div>
+
+<script src="/tests/ai-2026/calculator-opus-5-6/calculator.js"></script>
+</body>
+</html>

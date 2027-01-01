@@ -12,3 +12,6 @@
 
 /og/*
   Cache-Control: public, max-age=86400
+
+/tests/*
+  X-Robots-Tag: noindex

@@ -30,6 +30,7 @@ export const landingPages = [
 
 /** Add a line here when an article is published, so the tests cover it. */
 export const articlePages = [
+  "/insights/ai-in-2026-and-2027/",
   "/insights/how-much-does-an-ai-consultant-cost/",
   "/insights/what-does-an-ai-consultant-do/",
   "/insights/how-to-choose-an-ai-consultancy/",

@@ -834,6 +834,32 @@
   font-size: var(--text-xl);
   border-inline-start-width: 1px;
 }
+/* A long prompt or transcript, folded away inside an article. */
+.prose.prose-neurally :where(details.prompt) {
+  border-block: 1px solid var(--line);
+  margin-block: 1.75em;
+}
+.prose.prose-neurally :where(details.prompt summary) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  cursor: pointer;
+}
+.prose.prose-neurally :where(details.prompt summary)::after {
+  content: "+";
+  font-size: var(--text-xl);
+}
+.prose.prose-neurally :where(details.prompt[open] summary)::after {
+  content: "\2212";
+}
+.prose.prose-neurally :where(details.prompt pre) {
+  margin-top: 0;
+  max-height: 28rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .prose.prose-neurally :where(blockquote p)::before,
 .prose.prose-neurally :where(blockquote p)::after {
   content: none;
