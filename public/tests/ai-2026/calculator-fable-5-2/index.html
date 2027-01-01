@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI rollout business case calculator</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --paper:#f4f2ec;
+  --card:#ffffff;
+  --ink:#17212b;
+  --ink-2:#4a5663;
+  --line:#d8d4c9;
+  --line-soft:#ebe8e0;
+  --ctl:#7f8b99;
+  --teal:#0b6b5d;
+  --teal-tint:#cfe6e0;
+  --red:#a5362b;
+  --s1:#2f3b4c;
+  --s2:#66758b;
+  --s3:#c3cbd6;
+  --hero:#14202b;
+  --hero-text:#f6f4ee;
+  --hero-muted:#b5c0cb;
+  --mint:#86e0c6;
+  --coral:#ffb4a7;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  font-size:clamp(100%,calc(.6rem + .55vw),125%);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-top:4.5rem;
+  color-scheme:light;
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.5;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+h1,h2,h3,p,dl,dd,dt,ul{margin:0}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.vh{
+  position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+.skip{
+  position:absolute;left:1rem;top:-5rem;z-index:30;
+  background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:.375rem;
+}
+.skip:focus{top:1rem}
+
+.eyebrow{
+  font-family:var(--sans);
+  font-size:.75rem;line-height:1.4;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+
+/* Pinned summary, shown once the main figure has scrolled away */
+.pin{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  background:var(--hero);color:var(--hero-text);
+  transform:translateY(-110%);transition:transform .2s ease;
+}
+.pin.on{transform:none;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.pin-in{
+  max-width:82rem;margin:0 auto;padding:.5rem 1rem;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1.75rem;
+  font-size:.875rem;color:var(--hero-muted);
+}
+.pin b{color:var(--hero-text);font-size:1.0625rem;margin-left:.4rem;font-weight:700}
+.pin .pin-main b{font-size:1.25rem}
+.pin.pos .pin-main b{color:var(--mint)}
+.pin.neg .pin-main b{color:var(--coral)}
+.pin-be{display:none}
+@media (min-width:560px){.pin-be{display:inline}}
+
+.page{max-width:82rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+@media (min-width:700px){.page{padding:1.75rem 1.5rem 3.5rem}}
+
+/* Header */
+.top{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;
+  padding-bottom:1.1rem;margin-bottom:1.25rem;border-bottom:1px solid var(--line);
+}
+.top h1{
+  font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.15;
+  font-size:clamp(1.5rem,1.1rem + 1.6vw,2.1rem);margin-top:.3rem;
+}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .75rem}
+.seg{display:flex;flex:1 1 auto;border:1px solid var(--ctl);border-radius:.5rem;background:var(--card)}
+.seg button{
+  flex:1 1 auto;min-height:2.75rem;padding:0 1rem;position:relative;
+  border:0;border-left:1px solid var(--ctl);background:transparent;color:var(--ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+.seg button:first-child{border-left:0;border-radius:.45rem 0 0 .45rem}
+.seg button:last-child{border-radius:0 .45rem .45rem 0}
+.seg button:hover{background:var(--line-soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:focus-visible{z-index:1}
+.btn{
+  min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--ctl);border-radius:.5rem;
+  background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;
+}
+.btn:hover{background:var(--line-soft)}
+
+/* Layout */
+.grid{display:grid;gap:1.25rem}
+.grid > *{min-width:0}
+@media (min-width:980px){
+  .grid{
+    grid-template-columns:minmax(20rem,23rem) minmax(0,1fr);
+    grid-template-rows:auto auto 1fr auto;
+    grid-template-areas:"inputs hero" "inputs story" "inputs charts" "notes notes";
+    column-gap:1.75rem;row-gap:1.25rem;align-items:start;
+  }
+  .hero{grid-area:hero}
+  .story{grid-area:story}
+  .inputs{grid-area:inputs}
+  .charts{grid-area:charts}
+  .notes{grid-area:notes}
+}
+
+/* Main figure */
+.hero{background:var(--hero);color:var(--hero-text);border-radius:.75rem;container-type:inline-size}
+.hero-in{display:grid;gap:1.4rem;padding:1.5rem}
+.headline-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.hero .eyebrow{color:var(--hero-muted)}
+.chip{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.1rem .55rem;border:1px solid currentColor;border-radius:1rem;line-height:1.5;
+}
+.figure{
+  font-size:clamp(2.5rem,1.4rem + 4.6vw,4.5rem);font-weight:700;line-height:1;letter-spacing:-.02em;
+  margin:.5rem 0 .8rem;overflow-wrap:anywhere;
+}
+.figure.long{font-size:clamp(1.9rem,1.1rem + 3.2vw,3.25rem)}
+.hero.pos .figure,.hero.pos .chip{color:var(--mint)}
+.hero.neg .figure,.hero.neg .chip{color:var(--coral)}
+.sum{font-size:.9375rem;color:var(--hero-muted);line-height:1.5}
+.sum b{color:var(--hero-text);font-weight:600}
+.stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-content:center;
+  border-top:1px solid rgba(255,255,255,.2);padding-top:1.25rem;
+}
+.stat dt{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--hero-muted)}
+.stat-val{font-size:1.75rem;font-weight:700;line-height:1.15;margin:.3rem 0 .4rem;overflow-wrap:anywhere}
+.stat-val.txt{font-size:1.1875rem;line-height:1.25}
+.stat-sub{font-size:.875rem;line-height:1.4;color:var(--hero-muted)}
+@container (min-width:42rem){
+  .hero-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;padding:1.75rem 2rem}
+  .stats{border-top:0;padding-top:0;border-left:1px solid rgba(255,255,255,.2);padding-left:2rem}
+}
+
+/* Plain English */
+.story{
+  background:var(--card);border:1px solid var(--line);border-left:.3rem solid var(--ink);
+  border-radius:.5rem;padding:1rem 1.25rem 1.1rem;
+}
+.story p{font-family:var(--serif);font-size:1.1875rem;line-height:1.45;margin-top:.35rem}
+.story strong{font-weight:700}
+
+/* Inputs */
+.inputs{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem 1.25rem .4rem}
+.inputs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;margin-bottom:1rem}
+.inputs-head h2{font-size:1.0625rem;font-weight:700}
+.key{font-size:.8125rem;color:var(--ink-2)}
+.key-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--teal);margin-right:.35rem}
+fieldset{border:0;padding:0;margin:0 0 1.1rem;min-width:0}
+legend{
+  display:block;width:100%;padding:0 0 .35rem;border-bottom:1px solid var(--line);
+  font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);
+}
+.field{position:relative;padding:.7rem 0 .3rem}
+.field::before{
+  content:"";position:absolute;left:-.85rem;top:1.25rem;width:.5rem;height:.5rem;border-radius:50%;
+  background:transparent;
+}
+.field.is-lever::before{background:var(--teal)}
+.field.is-lever .field-label{color:var(--teal)}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.field-text{flex:1 1 auto;min-width:0}
+.field-label{display:block;font-size:.9375rem;font-weight:600;line-height:1.3}
+.hint{font-size:.8125rem;line-height:1.35;color:var(--ink-2);margin-top:.1rem}
+.num{
+  flex:none;display:inline-flex;align-items:center;gap:.3rem;width:7.75rem;height:2.5rem;padding:0 .6rem;
+  background:#fff;border:1px solid var(--ctl);border-radius:.375rem;
+}
+.num:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.num input{
+  flex:1 1 auto;width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;
+  font:inherit;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums lining-nums;
+}
+.affix{flex:none;font-size:.875rem;color:var(--ink-2)}
+
+.range{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:.3rem 0 0;padding:0;
+  background:transparent;cursor:pointer;--pct:0%;
+}
+.range::-webkit-slider-runnable-track{
+  height:4px;border-radius:2px;
+  background:linear-gradient(to right,var(--teal) 0,var(--teal) var(--pct),var(--ctl) var(--pct),var(--ctl) 100%);
+}
+.range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;
+  background:#fff;border:2px solid var(--teal);box-shadow:0 1px 3px rgba(23,33,43,.3);
+}
+.range::-moz-range-track{height:4px;border-radius:2px;background:var(--ctl)}
+.range::-moz-range-progress{height:4px;border-radius:2px;background:var(--teal)}
+.range::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--teal);
+  box-shadow:0 1px 3px rgba(23,33,43,.3);
+}
+.range:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+@media (pointer:coarse){
+  .range{height:40px}
+  .range::-webkit-slider-thumb{width:28px;height:28px;margin-top:-12px}
+  .range::-moz-range-thumb{width:24px;height:24px}
+}
+
+/* Charts */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem;min-width:0}
+.card h2{font-size:1.0625rem;font-weight:700;line-height:1.3}
+.card-sub{font-size:.875rem;line-height:1.45;color:var(--ink-2);margin:.2rem 0 1rem}
+
+.bar-row{margin-bottom:1.1rem}
+.bar-row:last-child{margin-bottom:0}
+.bar-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.bar-name{font-size:.9375rem;font-weight:600}
+.bar-val{font-size:1.125rem;font-weight:700;white-space:nowrap}
+.track{position:relative;height:1.7rem;margin:.3rem 0 .35rem;background:#f1eee7;border-radius:.2rem;overflow:hidden}
+.bar{position:absolute;top:0;bottom:0;left:0;border-radius:.2rem}
+.bar.paper{background:var(--teal-tint);border:1px solid var(--teal)}
+.bar.counted{background:var(--teal)}
+.bar.gap{
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  border:1px dashed var(--teal);border-left:0;border-radius:0 .2rem .2rem 0;
+  background:repeating-linear-gradient(135deg,rgba(11,107,93,0) 0,rgba(11,107,93,0) 5px,rgba(11,107,93,.3) 5px,rgba(11,107,93,.3) 6px);
+}
+.gap-label{
+  font-size:.75rem;font-weight:700;color:var(--teal);background:var(--card);
+  padding:.05rem .45rem;border-radius:.2rem;white-space:nowrap;
+}
+.track.costs{display:flex}
+.cseg{flex:none;height:100%}
+.c-lic{background:var(--s1)}
+.c-train{background:var(--s2)}
+.c-setup{background:var(--s3);box-shadow:inset 0 0 0 1.5px var(--s1)}
+.c-lic,.c-train{border-right:2px solid var(--card)}
+.bar-note{font-size:.875rem;line-height:1.4;color:var(--ink-2)}
+.legend{list-style:none;padding:0;margin:.45rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;font-size:.8125rem;color:var(--ink-2)}
+.legend b{color:var(--ink);font-weight:600}
+.sw{display:inline-block;width:.7rem;height:.7rem;border-radius:.1rem;margin-right:.35rem;vertical-align:-.05rem}
+
+.plot{width:100%;overflow:hidden}
+.plot svg{display:block;max-width:100%}
+.more{margin-top:.75rem;border-top:1px solid var(--line-soft);padding-top:.35rem}
+.more summary{cursor:pointer;font-size:.875rem;font-weight:600;padding:.45rem 0;border-radius:.25rem}
+.more table{width:100%;border-collapse:collapse;font-size:.875rem;margin-top:.25rem}
+.more caption{caption-side:top;text-align:left;font-size:.8125rem;color:var(--ink-2);padding-bottom:.4rem}
+.more th,.more td{padding:.3rem .5rem;text-align:right;border-bottom:1px solid var(--line-soft)}
+.more thead th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.more th:first-child{text-align:left}
+.more tbody th{font-weight:500;color:var(--ink-2)}
+.more td.neg{color:var(--red)}
+.more td.pay{background:var(--teal-tint);font-weight:700;color:var(--ink)}
+
+/* Notes */
+.notes{border-top:1px solid var(--line);padding-top:1.25rem;margin-top:.5rem}
+.notes h2{font-size:1.0625rem;font-weight:700;margin-bottom:.85rem}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.1rem 2.25rem}
+.notes h3{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.4rem}
+.notes ul{padding-left:1.1rem;font-size:.875rem;line-height:1.5;color:var(--ink-2)}
+.notes li{margin-bottom:.3rem}
+.noscript{background:var(--card);border:1px solid var(--red);border-radius:.5rem;padding:1rem;margin-bottom:1rem}
+
+@media (prefers-reduced-motion:reduce){.pin{transition:none}}
+@media (forced-colors:active){
+  .bars,.plot{forced-color-adjust:none;background:#fff;color:#17212b;padding:.5rem}
+  .field.is-lever::before{background:Highlight}
+  .seg button[aria-pressed="true"]{background:Highlight;color:HighlightText}
+}
+@media (forced-colors:active){.range::-webkit-slider-runnable-track{background:CanvasText}}
+@media (forced-colors:active){.range::-moz-range-track{background:CanvasText}}
+@media print{
+  .pin,.skip,.controls{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inputs">Skip to the inputs</a>
+
+<div class="pin" id="pin" aria-hidden="true">
+  <div class="pin-in">
+    <span class="pin-main">First-year result<b id="pinR">+£44,576</b></span>
+    <span>Payback<b id="pinP">6.9 months</b></span>
+    <span class="pin-be">Break-even share<b id="pinB">22.6%</b></span>
+  </div>
+</div>
+
+<div class="page">
+  <header class="top">
+    <div>
+      <p class="eyebrow">AI business case calculator</p>
+      <h1>Is the AI rollout worth the money?</h1>
+    </div>
+    <div class="controls">
+      <span class="eyebrow" id="scLabel">Scenario</span>
+      <div class="seg" role="group" aria-labelledby="scLabel">
+        <button type="button" data-sc="cautious" aria-pressed="false">Cautious</button>
+        <button type="button" data-sc="expected" aria-pressed="true">Expected</button>
+        <button type="button" data-sc="ambitious" aria-pressed="false">Ambitious</button>
+      </div>
+      <button type="button" class="btn" id="reset">Reset</button>
+    </div>
+  </header>
+
+  <noscript><p class="noscript">This calculator needs JavaScript switched on to work.</p></noscript>
+
+  <main class="grid">
+    <section class="hero pos" id="hero" aria-labelledby="hResult">
+      <div class="hero-in">
+        <div class="headline">
+          <div class="headline-top">
+            <h2 class="eyebrow" id="hResult">First-year result</h2>
+            <span class="chip" id="chip">Gain</span>
+          </div>
+          <p class="figure" id="figure">+£44,576</p>
+          <p class="sum" id="sum"><b>£180,576</b> value you can count − <b>£76,000</b> yearly running cost − <b>£60,000</b> setup cost</p>
+        </div>
+        <dl class="stats">
+          <div class="stat">
+            <dt>Payback</dt>
+            <dd class="stat-val" id="pb">6.9 months</dd>
+            <dd class="stat-sub" id="pbSub">Setup cost earned back during month 7.</dd>
+          </div>
+          <div class="stat">
+            <dt>Break-even share</dt>
+            <dd class="stat-val" id="be">22.6%</dd>
+            <dd class="stat-sub" id="beSub">of saved time must be put to good use. You assume 30%.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="story" aria-labelledby="hStory">
+      <h2 class="eyebrow" id="hStory">In plain English</h2>
+      <p id="story"></p>
+    </section>
+
+    <section class="inputs" id="inputs" aria-labelledby="hInputs">
+      <div class="inputs-head">
+        <h2 id="hInputs">Inputs</h2>
+        <p class="key"><span class="key-dot" aria-hidden="true"></span>marks the input that would change the result most</p>
+      </div>
+      <div id="fields"></div>
+    </section>
+
+    <div class="charts">
+      <section class="card" aria-labelledby="hBars">
+        <h2 id="hBars">Value on paper against value you can count</h2>
+        <p class="card-sub">First year, drawn to the same scale as the costs.</p>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-head"><span class="bar-name">Value on paper</span><span class="bar-val" id="bPaperVal"></span></div>
+            <div class="track" aria-hidden="true"><span class="bar paper" id="bPaper"></span></div>
+            <p class="bar-note" id="nPaper"></p>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span class="bar-name">Value you can count</span><span class="bar-val" id="bCountedVal"></span></div>
+            <div class="track" id="tCounted" aria-hidden="true"><span class="bar counted" id="bCounted"></span><span class="bar gap" id="bGap"><span class="gap-label" id="gapLabel"></span></span></div>
+            <p class="bar-note" id="nCounted"></p>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span class="bar-name">First-year cost</span><span class="bar-val" id="bCostVal"></span></div>
+            <div class="track costs" aria-hidden="true"><span class="cseg c-lic" id="cLic"></span><span class="cseg c-train" id="cTrain"></span><span class="cseg c-setup" id="cSetup"></span></div>
+            <p class="bar-note" id="nCost"></p>
+            <ul class="legend">
+              <li><span class="sw c-lic" aria-hidden="true"></span>Licences <b id="lgLic"></b></li>
+              <li><span class="sw c-train" aria-hidden="true"></span>Training and redesign <b id="lgTrain"></b></li>
+              <li><span class="sw c-setup" aria-hidden="true"></span>Setup, one-off <b id="lgSetup"></b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hRun">
+        <h2 id="hRun">Running total over 36 months</h2>
+        <p class="card-sub" id="runCap"></p>
+        <div class="plot" id="plot"></div>
+        <details class="more">
+          <summary>Show the running total as a table</summary>
+          <table>
+            <caption>Running total at the end of each month. Before month 1 it stands at <span id="tStart"></span>.</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </details>
+      </section>
+    </div>
+
+    <section class="notes" aria-labelledby="hNotes">
+      <h2 id="hNotes">Assumptions and what the model leaves out</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>What it assumes</h3>
+          <ul>
+            <li>Savings start in month one and stay level, with no ramp-up while people learn the tools.</li>
+            <li>Licences are paid for everyone given the tools, whether or not they use them.</li>
+            <li>Only the share of saved time put to good use is counted, valued at the full cost of an hour.</li>
+            <li>Value and running costs arrive evenly through the year, and setup is paid on day one.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What it leaves out</h3>
+          <ul>
+            <li>Gains other than time, such as quality, speed, revenue and staff retention.</li>
+            <li>The cost of risk, security, compliance and management attention.</li>
+            <li>Inflation, pay rises, licence price changes, tax and discounting of future money.</li>
+            <li>Staff turnover and any rise or fall in use over time.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Scenarios and the biggest lever</h3>
+          <ul>
+            <li>Expected is the starting values. Cautious and ambitious move the five inputs you cannot know in advance: regular use (40% or 80%), hours saved (3 or 7), saved time put to good use (15% or 45%), training and redesign (£55,000 or £30,000) and setup (£80,000 or £50,000).</li>
+            <li>The input named as changing the result most is found by moving each input in turn while the rest stay where you set them: across that cautious-to-ambitious range for those five, and by 10% either side for the other four.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<p class="vh" id="live" role="status" aria-live="polite"></p>
+
+<script src="/tests/ai-2026/calculator-fable-5-2/calculator.js"></script>
+</body>
+</html>

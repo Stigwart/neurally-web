@@ -5,6 +5,7 @@ import astro from "eslint-plugin-astro";
 export default tseslint.config(
   {
     ignores: [
+      "public/tests/",
       "dist",
       ".astro",
       "node_modules",
